@@ -1,8 +1,8 @@
-# Privacy Policy — Markdown Editor for Jira
+# Privacy Policy — Native Markdown for Jira
 
 _Last updated: 16 December 2026_
 
-This policy explains how **Markdown Editor for Jira** (the "App"), published by
+This policy explains how **Native Markdown for Jira** (the "App"), published by
 **Origami Labs** ("we"), handles data. Questions: **support@origami-labs.fr**.
 
 ## Summary
