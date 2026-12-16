@@ -16,7 +16,7 @@ const EMAIL = "support@origami-labs.fr";
 const APPS = [
   {
     slug: "markdown-editor",
-    name: "Markdown Editor for Jira",
+    name: "Native Markdown for Jira",
     platform: "Jira Cloud",
     tagline: "Write and edit Jira descriptions in Markdown, saved as native Jira content.",
     summary:

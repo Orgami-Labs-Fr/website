@@ -1,4 +1,4 @@
-# Support & documentation — Markdown Editor for Jira
+# Support & documentation — Native Markdown for Jira
 
 **Contact:** support@origami-labs.fr. We answer in English or French, usually within 2 business
 days. Please include your site URL (`xxx.atlassian.net`), the issue key and a screenshot.

@@ -1,8 +1,8 @@
-# End User Terms — Markdown Editor for Jira
+# End User Terms — Native Markdown for Jira
 
 _Last updated: 16 December 2026_
 
-These terms apply to your use of **Markdown Editor for Jira** (the "App"), published by
+These terms apply to your use of **Native Markdown for Jira** (the "App"), published by
 **Origami Labs** ("we"). By installing or using the App you agree to them. If you use the App
 on behalf of an organisation, you agree on its behalf.
 
