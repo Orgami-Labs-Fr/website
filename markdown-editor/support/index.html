@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support &amp; documentation — Markdown Editor for Jira | Origami Labs</title>
+<meta name="description" content="Support for Markdown Editor for Jira, by Origami Labs.">
+<link rel="canonical" href="https://origami-labs.fr/markdown-editor/support/">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="Support &amp; documentation — Markdown Editor for Jira | Origami Labs">
+<meta property="og:description" content="Support for Markdown Editor for Jira, by Origami Labs.">
+<meta property="og:url" content="https://origami-labs.fr/markdown-editor/support/">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h48v48z" fill="currentColor"/><path d="M8 8l48 48H8z" fill="currentColor" opacity=".55"/><circle cx="44" cy="20" r="7" fill="var(--seal)"/></svg><span>Origami Labs</span></a>
+  <nav class="nav"><a href="/#apps">Apps</a><a class="hide-sm" href="mailto:support@origami-labs.fr">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<article class="doc">
+  <div class="crumbs"><a href="/">Origami Labs</a> / <a href="/markdown-editor/">Markdown Editor for Jira</a> / Support</div>
+  <nav class="doc-nav"><a href="/markdown-editor/">Overview</a><a href="/markdown-editor/support/" aria-current="page">Support</a><a href="/markdown-editor/privacy/">Privacy</a><a href="/markdown-editor/terms/">Terms</a></nav>
+  <h1>Support &amp; documentation — Markdown Editor for Jira</h1>
+<p><strong>Contact:</strong> <a href="mailto:support@origami-labs.fr">support@origami-labs.fr</a>. We answer in English or French, usually within 2 business
+days. Please include your site URL (<code>xxx.atlassian.net</code>), the issue key and a screenshot.</p>
+<h2>Getting started</h2>
+<ol>
+<li>Open any issue.</li>
+<li>Click <strong>•••</strong> (top right) → <strong>Edit in Markdown</strong> to edit the description, or
+<strong>Copy as Markdown</strong> to copy the issue.</li>
+<li>In the editor, write Markdown on the left; the preview is on the right.
+<strong>Save</strong> (or <code>Ctrl/⌘ + Enter</code>) writes the issue&#39;s real Description field.</li>
+</ol>
+<h2>Insert menu</h2>
+<p>Type <code>/</code> at the start of a line or after a space to open the insert menu, like in Jira&#39;s
+editor: Mention, Status, Date, Emoji, Heading, lists, Task list, Code block, Quote, Info and
+Warning panels, Table, Divider. Keep typing to filter (<code>/sta</code> → Status), press Enter to
+insert. The menu writes the Markdown for you, so you don&#39;t need to learn the syntax below.</p>
+<h2>What you can write</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Markdown</th>
+<th>In Jira</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>## Title</code></td>
+<td>Heading</td>
+</tr>
+<tr>
+<td><code>**bold**</code>, <code>_italic_</code>, <code>~~strike~~</code>, <code>`code`</code></td>
+<td>Text formatting</td>
+</tr>
+<tr>
+<td><code>[text](https://…)</code></td>
+<td>Link</td>
+</tr>
+<tr>
+<td><code>https://…</code> typed as is</td>
+<td>Smart link</td>
+</tr>
+<tr>
+<td><code>- item</code>, <code>1. item</code> (indent to nest)</td>
+<td>Lists</td>
+</tr>
+<tr>
+<td><code>- [ ] todo</code> / <code>- [x] done</code></td>
+<td>Task list</td>
+</tr>
+<tr>
+<td><code>```js</code> … <code>```</code></td>
+<td>Code block</td>
+</tr>
+<tr>
+<td><code>&gt; quote</code></td>
+<td>Quote</td>
+</tr>
+<tr>
+<td><code>&gt; [!NOTE]</code>, <code>[!TIP]</code>, <code>[!WARNING]</code>, <code>[!CAUTION]</code>, <code>[!IMPORTANT]</code></td>
+<td>Info, success, warning, error, note panels</td>
+</tr>
+<tr>
+<td><code>| a | b |</code> tables</td>
+<td>Table</td>
+</tr>
+<tr>
+<td><code>---</code></td>
+<td>Divider</td>
+</tr>
+<tr>
+<td><code>![alt](https://…/image.png)</code></td>
+<td>External image</td>
+</tr>
+<tr>
+<td><code>@</code> then pick a person → <code>@[Marie Dupont]</code></td>
+<td>Mention</td>
+</tr>
+<tr>
+<td><code>:status[IN REVIEW]{color=yellow}</code> (colors: neutral, purple, blue, red, yellow, green)</td>
+<td>Status lozenge</td>
+</tr>
+<tr>
+<td><code>:date[2026-12-24]</code></td>
+<td>Date</td>
+</tr>
+<tr>
+<td><code>:rocket:</code> (type <code>:</code> to search)</td>
+<td>Emoji</td>
+</tr>
+</tbody></table></div>
+<h2>Mentions</h2>
+<p>Type <code>@</code> and pick a person from the suggestions: the editor writes <code>@[Their Name]</code>.
+You can copy, move or delete a mention like normal text. A name typed by hand that the
+app can&#39;t match to a person blocks saving, so mentions never silently turn into text.</p>
+<h2>Grey chips</h2>
+<p>Some Jira elements have no Markdown equivalent: attached images, expands, tables with
+merged or coloured cells, underlined or coloured text, custom emojis.
+They appear as <strong>grey chips</strong>. They are saved back exactly as they were. You can move a
+chip, or delete it with one Backspace; you can&#39;t edit its inside. Edit those elements in
+Jira&#39;s normal editor.</p>
+<h2>FAQ</h2>
+<p><strong>Is my content changed when I just open and save?</strong>
+No. Opening and saving without changes gives back the exact same description.</p>
+<p><strong>Someone edited the issue while I was typing.</strong>
+The app won&#39;t overwrite their change. Copy your text, click <strong>Reload</strong>, and apply your
+edit again.</p>
+<p><strong>I don&#39;t see &quot;Edit in Markdown&quot;.</strong>
+It only shows if you can edit the issue. <strong>Copy as Markdown</strong> is available to everyone who
+can view it.</p>
+<p><strong>The editor is read-only with a yellow banner.</strong>
+Your site&#39;s licence for the app is inactive, or an admin hasn&#39;t given you access. Ask a
+Jira admin.</p>
+<p><strong>Copy says the clipboard is blocked.</strong>
+Some browsers block it inside Jira dialogs. The Markdown is then selected for you: press
+<code>Ctrl+C</code> (<code>⌘C</code> on Mac).</p>
+<p><strong>Can I edit comments in Markdown?</strong>
+Not yet. It&#39;s on the roadmap.</p>
+<p><strong>How do I undo a save?</strong>
+Use the issue&#39;s <strong>History</strong>: Jira keeps every description change.</p>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <span>© 2026 Origami Labs</span>
+  <a href="mailto:support@origami-labs.fr">support@origami-labs.fr</a>
+</div></footer>
+</body>
+</html>

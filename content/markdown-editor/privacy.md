@@ -1,0 +1,64 @@
+# Privacy Policy — Markdown Editor for Jira
+
+_Last updated: 16 December 2026_
+
+This policy explains how **Markdown Editor for Jira** (the "App"), published by
+**Origami Labs** ("we"), handles data. Questions: **support@origami-labs.fr**.
+
+## Summary
+
+The App does not collect, store, sell or share your data. It runs entirely on Atlassian's
+Forge platform and only reads and writes Jira content on behalf of the person using it.
+
+## What the App accesses
+
+When you open **Edit in Markdown** or **Copy as Markdown** on an issue, the App, acting as
+you and with your Jira permissions, reads that issue's description, summary, last-updated
+date and attachment names and links. When you click **Save**, it writes the new
+description back to that issue.
+
+When you type `@` in the editor, the App searches your site's users (as you, with your
+permissions) to suggest people to mention; it only uses their name and account id to
+create the mention.
+
+The App requests the Jira scopes `read:jira-work`, `write:jira-work` and `read:jira-user`
+for these purposes only.
+
+## What the App stores
+
+Nothing. The App has no database and uses no Forge storage. Your Markdown exists only in
+your browser while the dialog is open. When you copy, the text goes to your device's
+clipboard and nowhere else.
+
+## Where data is processed
+
+All processing happens in your browser and within Atlassian's cloud (Forge). The App makes
+no calls to servers operated by us or by third parties, and is eligible for Atlassian's
+**Runs on Atlassian** program. Data residency follows your Atlassian site's settings.
+
+## Analytics and tracking
+
+The App uses no cookies, analytics, advertising or tracking of its own. Atlassian may
+collect platform logs and metrics about app usage under its own privacy policy:
+https://www.atlassian.com/legal/privacy-policy
+
+## Data shared with us
+
+We only receive data you choose to send us, for example when you email support. We use it
+to answer you and delete it when no longer needed. We do not sell it or share it.
+
+## Your rights
+
+Since the App stores no personal data, there is nothing for us to access, correct or
+delete inside the App. For support emails, you can ask us at any time to access or delete
+what you sent. If you are in the EU/EEA, you also have the right to complain to your
+data-protection authority.
+
+## Changes
+
+If the App's data handling changes (for example if a future feature needs to store
+settings), we will update this page and the date above before releasing that change.
+
+## Contact
+
+Origami Labs — support@origami-labs.fr

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- A sheet folded once along the diagonal, with a vermilion seal. -->
+  <path d="M8 8h48v48z" fill="#1d1c1a"/>
+  <path d="M8 8l48 48H8z" fill="#1d1c1a" opacity=".55"/>
+  <circle cx="44" cy="20" r="7" fill="#c23b22"/>
+</svg>
