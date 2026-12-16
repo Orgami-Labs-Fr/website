@@ -98,3 +98,6 @@ a:hover { color: var(--seal); }
   .nav { gap: 14px; }
   .nav .hide-sm { display: none; }
 }
+
+.video-wrap { margin: 28px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0b1020; }
+.video-wrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
