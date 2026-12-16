@@ -22,6 +22,7 @@ const APPS = [
     summary:
       "Edit any issue description in plain Markdown with a live preview, and copy issues as clean Markdown for docs, READMEs and AI assistants. Mentions, images and statuses are preserved.",
     marketplace: null, // Atlassian Marketplace URL, once listed
+    video: { src: "media/promo.mp4", poster: "media/poster.jpg" }, // relative to the app folder
     docs: [
       { file: "support", label: "Support" },
       { file: "privacy", label: "Privacy" },
@@ -34,7 +35,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h48v48z" fill="currentColor"/><path d="M8 8l48 48H8z" fill="currentColor" opacity=".55"/><circle cx="44" cy="20" r="7" fill="var(--seal)"/></svg>`;
 
-function page({ title, description, path, body }) {
+function page({ title, description, path, body, home = false }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -45,24 +46,22 @@ function page({ title, description, path, body }) {
 <link rel="canonical" href="${SITE}${path}">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
-<meta property="og:title" content="${esc(title)}">
+${home ? '<link rel="stylesheet" href="/assets/home.css">\n<meta name="theme-color" content="#0f0e0d">\n' : ""}<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:type" content="website">
 </head>
-<body>
+<body${home ? ' class="home"' : ""}>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="/">${MARK}<span>Origami Labs</span></a>
   <nav class="nav"><a href="/#apps">Apps</a><a class="hide-sm" href="mailto:${EMAIL}">Contact</a></nav>
 </div></header>
-<main class="wrap">
-${body}
-</main>
+${home ? body : `<main class="wrap">\n${body}\n</main>`}
 <footer class="site-footer"><div class="wrap">
   <span>© ${new Date().getFullYear()} Origami Labs</span>
   <a href="mailto:${EMAIL}">${EMAIL}</a>
 </div></footer>
-</body>
+${home ? '<script src="/assets/home.js" defer></script>\n' : ""}</body>
 </html>
 `;
 }
@@ -80,6 +79,13 @@ function appLinks(app) {
   return links.join("");
 }
 
+const ARROW = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+
+function video(app, attrs) {
+  if (!app.video) return "";
+  return `<video ${attrs} muted loop playsinline preload="metadata" poster="/${app.slug}/${app.video.poster}" aria-label="${esc(app.name)} demo"><source src="/${app.slug}/${app.video.src}" type="video/mp4"></video>`;
+}
+
 function docNav(app, current) {
   const items = [{ href: `/${app.slug}/`, label: "Overview", key: "" }, ...app.docs.map((d) => ({ href: `/${app.slug}/${d.file}/`, label: d.label, key: d.file }))];
   return `<nav class="doc-nav">${items.map((i) => `<a href="${i.href}"${i.key === current ? ' aria-current="page"' : ""}>${i.label}</a>`).join("")}</nav>`;
@@ -94,39 +100,63 @@ function renderMarkdown(md) {
 }
 
 // Home
+const KANJI = ["一", "二", "三", "四", "五", "六", "七", "八", "九"];
+const marqueeRun = `<span>Origami Labs <i>●</i> <span class="outline">Small tools</span> <i>●</i> 折紙 <i>●</i> <span class="outline">Folded with care</span> <i>●</i> Atlassian Cloud <i>●</i></span>`;
 write(
   "index.html",
   page({
+    home: true,
     title: "Origami Labs — small, polished tools for the Atlassian cloud",
     description: "Origami Labs is a small studio making focused, carefully crafted apps for Jira and the Atlassian Marketplace.",
     path: "/",
-    body: `<section class="hero">
-  <p class="kanji" lang="ja">折 紙</p>
-  <h1>Small tools,<br>folded with care.</h1>
-  <p>Origami Labs is a small studio making focused apps for the Atlassian cloud. Each one does a single job, quietly and well, and keeps your data where it belongs.</p>
+    body: `<section class="stage">
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="crane" aria-hidden="true"></canvas>
+  <div class="wrap copy">
+    <p class="kicker">Origami Labs · 折紙</p>
+    <h1 class="display"><span class="line"><span>Small tools,</span></span><span class="line"><span><em>folded</em></span></span><span class="line"><span>with care.</span></span></h1>
+    <p class="lede">A small studio making focused apps for the Atlassian cloud. Each one does a single job, quietly and well, and keeps your data where it belongs.</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll</div>
 </section>
 
-<section id="apps">
-  <h2 class="section-title">Apps</h2>
-  <ul class="apps">
+<div class="marquee" aria-hidden="true"><div>${marqueeRun}${marqueeRun}</div></div>
+
+<main class="wrap">
+<section id="apps" class="block">
+  <div class="eyebrow reveal"><b>Apps</b><span>${String(APPS.length).padStart(2, "0")}</span></div>
 ${APPS.map(
-  (a) => `    <li class="app">
-      <img src="/${a.slug}/icon.svg" alt="">
-      <div>
-        <h3><a href="/${a.slug}/" style="text-decoration:none">${esc(a.name)}</a></h3>
-        <p>${esc(a.tagline)}</p>
-        <div class="links">${appLinks(a)}</div>
+  (a, i) => `  <article class="app-feature">
+    <div class="product">
+      <h2 class="reveal"><img src="/${a.slug}/icon.svg" alt="">${esc(a.name)}</h2>
+      <div class="reveal" style="--d:.12s">
+        <p>${esc(a.summary)}</p>
+        <div class="pills">
+          <a class="pill primary" href="/${a.slug}/">Discover ${ARROW}</a>
+          ${a.marketplace ? `<a class="pill" href="${esc(a.marketplace)}">Marketplace ${ARROW}</a>` : ""}
+          ${a.docs.map((d) => `<a class="pill" href="/${a.slug}/${d.file}/">${d.label}</a>`).join("")}
+        </div>
       </div>
-    </li>`
+    </div>
+    ${a.video ? `<div class="showcase"><div class="frame">${video(a, "data-autoplay")}</div></div>` : ""}
+  </article>`
 ).join("\n")}
-  </ul>
 </section>
 
-<section class="principles">
-  <div><h4><span>一</span>One fold at a time</h4><p>Each app solves one problem completely, without menus you'll never open.</p></div>
-  <div><h4><span>二</span>Nothing leaves</h4><p>Our apps run on Atlassian's platform. No servers of ours, no tracking.</p></div>
-  <div><h4><span>三</span>A real person</h4><p>Questions go straight to the people who build the apps, in English or French.</p></div>
-</section>`,
+<section class="block">
+  <div class="eyebrow reveal"><b>How we fold</b><span>${KANJI[0]} ${KANJI[1]} ${KANJI[2]}</span></div>
+  <div class="principles-x">
+    <div class="principle reveal"><span class="num">一</span><h3>One fold at a time</h3><p>Each app solves one problem completely, without menus you'll never open.</p></div>
+    <div class="principle reveal" style="--d:.12s"><span class="num">二</span><h3>Nothing leaves</h3><p>Our apps run on Atlassian's platform. No servers of ours, no tracking.</p></div>
+    <div class="principle reveal" style="--d:.24s"><span class="num">三</span><h3>A real person</h3><p>Questions go straight to the people who build the apps, in English or French.</p></div>
+  </div>
+</section>
+
+<section class="closing reveal">
+  <p>Say hello</p>
+  <a class="big" href="mailto:${EMAIL}">${EMAIL}</a>
+</section>
+</main>`,
   })
 );
 
@@ -144,6 +174,7 @@ for (const app of APPS) {
   ${docNav(app, "")}
   <p style="font-size:19px">${esc(app.tagline)}</p>
   <p>${esc(app.summary)}</p>
+  ${app.video ? `<div class="video-wrap">${video(app, "controls")}</div>` : ""}
   <p>Available for ${esc(app.platform)}${app.marketplace ? ` on the <a href="${esc(app.marketplace)}">Atlassian Marketplace</a>` : ", coming soon to the Atlassian Marketplace"}. Questions: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 </article>`,
     })
