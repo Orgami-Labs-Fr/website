@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Native Markdown for Confluence — promo</title>
+<style>
+  /* 1920×1080. Every frame is a pure function of time: render(t). Render with render.mjs. */
+  @font-face { font-family: "Geist"; src: url("../../assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Geist Mono"; src: url("../../assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+  :root {
+    --bg: #04050d; --ink: #eef1ff; --muted: #9aa3c7; --line: rgba(160,175,255,.16); --sky: #8fb0ff;
+    --blue: #3d6bff; --indigo: #6a4dff; --panel: rgba(16,20,46,.92); --panel2: rgba(9,11,28,.95);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font: 500 40px/1.35 "Geist", system-ui, sans-serif; color: var(--ink); letter-spacing: -.01em; }
+  .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  .layer { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+  .center { display: grid; place-content: center; text-align: center; gap: 26px; }
+
+  /* backdrop: dot grid + horizon */
+  #dots { position: absolute; inset: 0; }
+  #horizon { position: absolute; left: 50%; width: 3400px; height: 1700px; border-radius: 50%; transform: translateX(-50%);
+    background: radial-gradient(60% 30% at 50% 0%, rgba(70,100,255,.55), rgba(30,40,140,.25) 45%, var(--bg) 80%);
+    box-shadow: 0 -2px 0 rgba(220,228,255,.95), 0 -12px 40px rgba(140,165,255,.85), 0 -50px 160px rgba(61,107,255,.8); }
+  #glow { position: absolute; left: 0; right: 0; bottom: 0; height: 700px;
+    background: radial-gradient(45% 60% at 50% 100%, rgba(61,107,255,.75), transparent 75%), radial-gradient(70% 80% at 50% 100%, rgba(106,77,255,.35), transparent 80%); }
+
+  .title { font-size: 92px; font-weight: 600; letter-spacing: -.055em; line-height: 1.02; }
+  .title .w { display: inline-block; background: linear-gradient(180deg,#fff 35%,#aebcff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
+  .sub { font-size: 46px; color: var(--muted); font-weight: 500; letter-spacing: -.02em; }
+  .float { position: absolute; font-size: 34px; color: rgba(143,176,255,.38); }
+  .badge { display: inline-flex; align-items: center; gap: 12px; margin: 0 auto; padding: 8px 20px; border-radius: 99px; border: 1px solid rgba(160,175,255,.3); background: rgba(40,50,110,.45); font-size: 22px; letter-spacing: .08em; text-transform: uppercase; color: #cdd5ff; }
+
+  .caption { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-size: 58px; font-weight: 600; letter-spacing: -.04em; }
+  .caption em { font-style: normal; background: linear-gradient(90deg,#8fb0ff,#a48bff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+  /* Confluence page (light) */
+  .cpage { position: absolute; left: 260px; top: 190px; width: 1400px; height: 800px; border-radius: 22px; background: #fff; color: #172b4d; overflow: hidden; box-shadow: 0 50px 140px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.1); }
+  .ctop { height: 70px; border-bottom: 1px solid #dfe1e6; display: flex; align-items: center; padding: 0 34px; gap: 16px; font-size: 22px; color: #44546f; }
+  .ctop .dot { width: 30px; height: 30px; border-radius: 7px; background: linear-gradient(135deg,#1868db,#0b3a8c); }
+  .ctop .more { margin-left: auto; width: 54px; height: 40px; border-radius: 8px; display: grid; place-items: center; font-size: 28px; color: #44546f; }
+  .ctop .more.on { background: #e9f2ff; color: #0c66e4; }
+  .cbody { padding: 44px 90px; font-size: 26px; line-height: 1.5; }
+  .cbody h1 { font-size: 52px; letter-spacing: -.03em; margin-bottom: 8px; }
+  .byline { font-size: 20px; color: #626f86; display: flex; gap: 18px; align-items: center; margin-bottom: 30px; }
+  .byline .diag { display: inline-flex; gap: 8px; align-items: center; padding: 4px 12px; border-radius: 6px; color: #0c66e4; }
+  .byline .diag.hot { background: #e9f2ff; box-shadow: 0 0 0 3px #4c9aff88; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cbody h2 { font-size: 32px; margin: 0 0 12px; }
+  .cbody .mention { background: #e9f2ff; color: #0c66e4; border-radius: 20px; padding: 0 12px; }
+  .cbody .loz { background: #baf3db; color: #164b35; font-size: 19px; font-weight: 700; padding: 2px 10px; border-radius: 4px; }
+  .cbody .note { border-left: 6px solid #0c66e4; background: #e9f2ff; padding: 14px 20px; border-radius: 6px; }
+  .cbody pre { background: #f7f8f9; border: 1px solid #dfe1e6; border-radius: 8px; padding: 14px 20px; font-size: 21px; color: #44546f; margin-top: 22px; }
+  .cmenu { position: absolute; right: 290px; top: 250px; width: 470px; border-radius: 12px; background: #fff; color: #172b4d; font-size: 25px; padding: 10px 0; box-shadow: 0 20px 60px rgba(9,30,66,.35), 0 0 0 1px #dfe1e6; }
+  .cmenu div { padding: 12px 26px; }
+  .cmenu .sel { background: #e9f2ff; color: #0c66e4; font-weight: 600; }
+  .toast { position: absolute; right: 330px; top: 230px; background: #1f845a; color: #fff; font-size: 26px; font-weight: 600; padding: 14px 26px; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+  .cursor { position: absolute; width: 34px; height: 34px; z-index: 9; filter: drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+
+  /* editor (dark glass) */
+  .window { position: absolute; left: 130px; top: 170px; width: 1660px; height: 860px; border-radius: 24px; background: var(--panel); border: 1px solid var(--line); overflow: hidden;
+    box-shadow: 0 60px 160px rgba(0,0,0,.7), 0 0 120px rgba(61,107,255,.25); }
+  .bar { height: 72px; display: flex; align-items: center; gap: 18px; padding: 0 30px; border-bottom: 1px solid var(--line); font-size: 26px; }
+  .bar b { font-weight: 600; } .bar span { color: var(--muted); }
+  .bar .pill { margin-left: auto; font-size: 18px; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line); color: var(--sky); letter-spacing: .04em; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; height: calc(100% - 72px - 90px); }
+  .src { background: var(--panel2); padding: 26px 32px; font-size: 22px; line-height: 1.6; white-space: pre-wrap; color: #c9d3f2; overflow: hidden; }
+  .src .k { color: #8fb0ff; } .src .m { color: #fff; background: rgba(61,107,255,.35); border-radius: 6px; padding: 0 6px; }
+  .src .dir { color: #a9c1ff; background: rgba(91,140,255,.14); border-radius: 5px; padding: 0 3px; }
+  .src .chip { padding: 0 12px; border-radius: 7px; background: #262c4a; border: 2px dashed #46507e; color: #c3cbe8; }
+  .caret { display: inline-block; width: 3px; height: 30px; background: var(--ink); vertical-align: -6px; }
+  .prev { padding: 26px 38px; border-left: 1px solid var(--line); font-size: 24px; overflow: hidden; }
+  .prev h2 { font-size: 40px; letter-spacing: -.03em; margin-bottom: 10px; }
+  .prev h3 { font-size: 28px; margin-bottom: 8px; }
+  .prev .row { margin: 8px 0; transition: none; }
+  .prev .cols { gap: 24px; } .prev .col { border: 1px dashed rgba(143,176,255,.3); border-radius: 10px; padding: 12px 16px; }
+  .mention-p { background: rgba(91,140,255,.18); color: #a9c1ff; border-radius: 20px; padding: 0 10px; }
+  .loz-p { background: #1c5c40; color: #baf3db; font-size: 17px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .date-p { background: rgba(255,255,255,.08); border-radius: 6px; padding: 0 8px; font-size: 21px; }
+  .box { display: inline-block; width: 22px; height: 22px; border: 3px solid var(--muted); border-radius: 5px; vertical-align: -2px; margin-right: 10px; }
+  .box.on { background: var(--blue); border-color: var(--blue); }
+  .note-p { border-left: 5px solid var(--sky); background: rgba(91,140,255,.12); padding: 10px 14px; border-radius: 6px; }
+  .chip-p { display: inline-block; padding: 2px 12px; border-radius: 7px; background: #262c4a; border: 2px dashed #46507e; color: #c3cbe8; font-size: 20px; }
+  .foot { height: 90px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 0 30px; font-size: 24px; }
+  .btn { padding: 10px 24px; border-radius: 11px; border: 1px solid var(--line); }
+  .btn.primary { background: var(--ink); color: var(--bg); font-weight: 600; border-color: var(--ink); }
+  .slash { position: absolute; left: 70px; width: 330px; background: #161b3a; border: 1px solid rgba(160,175,255,.3); border-radius: 12px; padding: 8px 0; font-size: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  .slash div { padding: 6px 18px; color: #c9d3f2; display: flex; justify-content: space-between; } .slash div.sel { background: rgba(61,107,255,.45); color: #fff; }
+
+  /* diagram */
+  #diagram svg { position: absolute; left: 0; top: 0; }
+  .node rect { fill: rgba(22,27,62,.9); stroke: rgba(143,176,255,.6); stroke-width: 2.5; }
+  .node text { fill: #eef1ff; font: 600 36px "Geist", sans-serif; text-anchor: middle; dominant-baseline: middle; }
+  .edge { fill: none; stroke: #8fb0ff; stroke-width: 4; stroke-linecap: round; }
+
+  /* copy */
+  .chat { position: absolute; right: 150px; top: 230px; width: 860px; height: 700px; border-radius: 24px; background: var(--panel); border: 1px solid var(--line); padding: 34px; box-shadow: 0 50px 140px rgba(0,0,0,.6); }
+  .chat .who { font-size: 22px; color: var(--muted); margin-bottom: 14px; }
+  .bubble { background: var(--panel2); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; font-size: 21px; line-height: 1.55; white-space: pre-wrap; color: #c9d3f2; }
+  .clip { position: absolute; font-size: 80px; }
+
+  /* end card */
+  .logo { width: 210px; height: 210px; margin: 0 auto; filter: drop-shadow(0 20px 60px rgba(91,140,255,.7)); }
+  .pills { display: flex; gap: 16px; justify-content: center; }
+  .pills span { font-size: 28px; padding: 10px 26px; border-radius: 40px; border: 1px solid rgba(160,175,255,.3); background: rgba(20,26,60,.6); color: #cdd5ff; }
+  .by { font-size: 26px; color: var(--muted); display: flex; gap: 12px; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+  <canvas id="dots" width="1920" height="1080"></canvas>
+  <div id="glow"></div>
+  <div id="horizon"></div>
+
+  <!-- 1. hook 0–5.5 -->
+  <section class="layer center" id="s1">
+    <div class="title" id="s1t"></div>
+    <div class="sub" id="s1b">Docs, READMEs, AI chats. <span style="color:#fff">Now Confluence, natively.</span></div>
+  </section>
+  <div class="layer" id="floats">
+    <div class="float mono" style="left:170px;top:190px">## Heading</div>
+    <div class="float mono" style="left:1440px;top:230px">- [x] done</div>
+    <div class="float mono" style="left:250px;top:720px">```mermaid</div>
+    <div class="float mono" style="left:1380px;top:700px">**bold**</div>
+    <div class="float mono" style="left:840px;top:130px">&gt; [!NOTE]</div>
+    <div class="float mono" style="left:700px;top:870px">▦ Column 2</div>
+    <div class="float mono" style="left:1100px;top:900px">@[Marie]</div>
+  </div>
+
+  <!-- 2. page → menu 5.5–8.5 -->
+  <div class="caption layer" id="cap1">Open any page, <em>••• → Edit in Markdown</em></div>
+  <section class="layer" id="page1">
+    <div class="cpage">
+      <div class="ctop"><span class="dot"></span>Product / Launch<span class="more" id="more">•••</span></div>
+      <div class="cbody">
+        <h1>Q1 launch plan</h1>
+        <div class="byline">By Marie Dupont · 3 min read</div>
+        <p>Owner <span class="mention">@Marie Dupont</span> · <span class="loz">ON TRACK</span></p>
+        <div style="margin-top:30px;height:22px;width:70%;background:#f1f2f4;border-radius:6px"></div>
+        <div style="margin-top:16px;height:22px;width:55%;background:#f1f2f4;border-radius:6px"></div>
+        <div style="margin-top:16px;height:22px;width:62%;background:#f1f2f4;border-radius:6px"></div>
+      </div>
+    </div>
+    <div class="cmenu" id="cmenu"><div>Page history</div><div>Copy link</div><div class="sel">Edit in Markdown</div><div>Copy as Markdown</div><div>Export</div></div>
+  </section>
+
+  <!-- 3. editor 8.5–20 -->
+  <div class="caption layer" id="cap2">The whole page, <em>in Markdown</em></div>
+  <div class="caption layer" id="cap3">Layouts and expands become <em>simple markers</em></div>
+  <section class="layer" id="editor">
+    <div class="window">
+      <div class="bar"><b>Q1 launch plan</b><span>Edit in Markdown</span><span class="pill mono">VERSION 7</span></div>
+      <div class="panes">
+        <div class="src mono" id="src"></div>
+        <div class="prev" id="prev">
+          <h2>Q1 launch plan</h2>
+          <div class="row">Owner <span class="mention-p">@Marie Dupont</span> · <span class="loz-p">ON TRACK</span></div>
+          <div class="cols row" style="display:grid;grid-template-columns:1fr 1fr;margin-top:16px">
+            <div class="col"><h3>Goals</h3>
+              <div class="row" data-r="g1"><span class="box on"></span>Beta with 20 teams</div>
+              <div class="row" data-r="g2"><span class="box"></span>Launch <span class="date-p">2 Mar 2027</span></div>
+            </div>
+            <div class="col" data-r="c2"><div class="note-p">ℹ️ <b>Note</b><br>Code freeze on Feb 20.</div></div>
+          </div>
+          <div class="row" data-r="mm" style="margin-top:18px"><svg width="700" height="120" viewBox="0 0 700 120" id="mini"></svg></div>
+          <div class="row" style="margin-top:8px"><span class="chip-p">▣ Table of contents</span></div>
+        </div>
+      </div>
+      <div class="slash" id="slash" style="top:560px"><div>Table <i>▦</i></div><div>Divider <i>—</i></div><div class="sel">Mermaid diagram <i>◇</i></div></div>
+      <div class="foot"><span class="btn">Copy as Markdown</span><span class="btn">Cancel</span><span class="btn primary" id="publish">Publish</span></div>
+    </div>
+  </section>
+
+  <!-- 4. diagram 20–26 -->
+  <div class="caption layer" id="cap4"><em>Mermaid diagrams</em>, drawn for every reader</div>
+  <section class="layer" id="diagram"><svg width="1920" height="1080" viewBox="0 0 1920 1080" id="big"></svg></section>
+
+  <!-- 5. published 26–31.5 -->
+  <div class="caption layer" id="cap5">Published as a <em>real page</em>. No macro.</div>
+  <section class="layer" id="page2">
+    <div class="cpage">
+      <div class="ctop"><span class="dot"></span>Product / Launch<span class="more">•••</span></div>
+      <div class="cbody" style="padding-top:34px">
+        <h1>Q1 launch plan</h1>
+        <div class="byline">By Marie Dupont · Updated just now · <span class="diag" id="diag">◇ Diagrams</span></div>
+        <p>Owner <span class="mention">@Marie Dupont</span> · <span class="loz">ON TRACK</span></p>
+        <div class="cols" style="margin-top:22px">
+          <div><h2>Goals</h2><p>☑ Beta with 20 teams<br>☐ Launch <span style="background:#f1f2f4;border-radius:4px;padding:0 6px">2 Mar 2027</span></p></div>
+          <div><div class="note">Code freeze on Feb 20.</div></div>
+        </div>
+        <pre class="mono">flowchart LR
+  Draft --&gt; Review --&gt; Publish</pre>
+      </div>
+    </div>
+    <div class="toast" id="toast">✓ Published · version 8</div>
+  </section>
+
+  <!-- 6. copy 31.5–35.5 -->
+  <div class="caption layer" id="cap6">Copy any page <em>as Markdown</em> for your AI</div>
+  <section class="layer" id="copy">
+    <div class="cmenu" style="left:150px;right:auto;top:330px;width:540px" id="menu2"><div>Page history</div><div>Edit in Markdown</div><div class="sel">Copy as Markdown</div><div>Export</div></div>
+    <div class="clip" id="clip">📋</div>
+    <div class="chat" id="chat"><div class="who">You → your AI assistant</div><div class="bubble mono" id="bubble"></div></div>
+  </section>
+
+  <!-- 7. end card 35.5–42 -->
+  <section class="layer center" id="end">
+    <svg class="logo" viewBox="0 0 144 144"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E7BFF"/><stop offset="1" stop-color="#3A1FA8"/></linearGradient></defs><rect width="144" height="144" rx="32" fill="url(#g)"/><path d="M30 98V46h14l14 18 14-18h14v52H72V68L58 86 44 68v30z" fill="#fff"/><path d="M100 46h12v28h12l-18 24-18-24h12z" fill="#fff"/></svg>
+    <div class="title" style="font-size:96px"><span class="w">Native Markdown for Confluence</span></div>
+    <div class="pills"><span>Built on Atlassian Forge</span><span>Your pages stay native</span><span>Mermaid included</span></div>
+    <div class="sub" style="font-size:38px">Available on the Atlassian Marketplace</div>
+    <div class="by"><svg width="34" height="34" viewBox="0 0 64 64"><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C9BFF"/><stop offset="1" stop-color="#5B3CFF"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0e24"/><path d="M12 12h40v40z" fill="#EEF1FF"/><path d="M12 12l40 40H12z" fill="#EEF1FF" opacity=".5"/><circle cx="42" cy="22" r="6" fill="url(#s)"/></svg>by Origami Labs · origami-labs.fr</div>
+  </section>
+
+  <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#fff" stroke="#0b0e24" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+<script>
+  const DURATION = 42;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const p = (t, start, dur) => ease((t - start) / dur);
+  const vis = (t, a, b, d = 0.5) => Math.min(p(t, a, d), 1 - p(t, b - d, d));
+  const show = (el, o, dy = 0, s = 1, blur = 0) => { el.style.opacity = o; el.style.transform = `translateY(${dy}px) scale(${s})`; el.style.filter = blur > 0.05 ? `blur(${blur}px)` : "none"; };
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  /* backdrop dots */
+  const dctx = $("dots").getContext("2d");
+  function dots(t) {
+    dctx.clearRect(0, 0, 1920, 1080);
+    for (let y = 14; y < 1080; y += 30) for (let x = 14; x < 1920; x += 30) {
+      const wave = (Math.sin(x * 0.01 + y * 0.016 - t * 1.4) + 1) / 2;
+      const fade = clamp(1 - Math.hypot((x - 960) / 1100, (y - 420) / 650));
+      const a = (0.05 + wave * 0.12) * fade;
+      dctx.fillStyle = `rgba(160,175,255,${a})`; dctx.fillRect(x - 1.2, y - 1.2, 2.4, 2.4);
+    }
+  }
+
+  /* title words */
+  const TITLE = "Your team writes Markdown everywhere.".split(" ");
+  $("s1t").innerHTML = TITLE.map((w) => `<span class="w">${w}</span>`).join(" ");
+
+  /* editor text */
+  const MD = [
+    "# Q1 launch plan", "",
+    "Owner @[Marie Dupont] · :status[ON TRACK]{color=green}", "",
+    "▦ Column 1",
+    "## Goals",
+    "- [x] Beta with 20 teams",
+    "- [ ] Launch :date[2027-03-02]",
+    "▦ Column 2",
+    "> [!NOTE]",
+    "> Code freeze on Feb 20.",
+    "▦ End of layout", "",
+    "```mermaid",
+    "flowchart LR",
+    "  Draft --> Review --> Publish",
+    "```", "",
+    "⟦▣ Table of contents⟧",
+  ];
+  const TOP = MD.slice(0, 12).join("\n") + "\n\n";   // already in the page
+  const INSERT = MD.slice(13, 17).join("\n") + "\n\n"; // typed (after "/" → Mermaid diagram)
+  const BOTTOM = MD.slice(18).join("\n");
+  const T0 = 13.2, CPS = 22, MENU0 = 12.0, MENU1 = 13.1;
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  function srcHTML(text, hotMarkers) {
+    return esc(text)
+      .replace(/⟦([^⟧]*)⟧/g, '<span class="chip">$1</span>')
+      .replace(/(▦ [^\n]*)/g, `<span class="${hotMarkers ? "m" : "dir"}">$1</span>`)
+      .replace(/(@\[[^\]]*\]|:status\[[^\]]*\](\{[^}]*\})?|:date\[[^\]]*\])/g, '<span class="dir">$1</span>')
+      .replace(/^(#+|- \[[ x]\]|&gt;|```\w*)/gm, '<span class="k">$1</span>');
+  }
+
+  /* diagrams: three nodes with drawn edges */
+  function diagramSVG(el, W, H, k, big) {
+    const nodes = ["Draft", "Review", "Publish"];
+    const nw = big ? 330 : 170, nh = big ? 140 : 64, gap = (W - nodes.length * nw) / (nodes.length + 1);
+    const cy = H / 2;
+    let s = `<defs><marker id="ar${big ? "b" : "s"}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${big ? 5 : 4}" markerHeight="${big ? 5 : 4}" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fb0ff"/></marker></defs>`;
+    nodes.forEach((n, i) => {
+      const x = gap + i * (nw + gap);
+      const kn = clamp(k * 3 - i * 0.9);
+      const sc = 0.8 + 0.2 * ease(kn);
+      s += `<g class="node" opacity="${ease(kn)}" transform="translate(${x + nw / 2} ${cy}) scale(${sc}) translate(${-nw / 2} ${-nh / 2})"><rect width="${nw}" height="${nh}" rx="${big ? 26 : 12}" style="${big ? "" : "stroke-width:2"}"/><text x="${nw / 2}" y="${nh / 2 + 2}" style="font-size:${big ? 44 : 22}px">${n}</text></g>`;
+      if (i < nodes.length - 1) {
+        const x1 = x + nw + 12, x2 = x + nw + gap - 14, len = x2 - x1;
+        const ke = clamp(k * 3 - i * 0.9 - 0.6);
+        s += `<path class="edge" d="M${x1} ${cy} L${x2} ${cy}" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - ease(ke))}" ${ke > 0.95 ? `marker-end="url(#ar${big ? "b" : "s"})"` : ""} style="stroke-width:${big ? 5 : 3}"/>`;
+      }
+    });
+    el.innerHTML = s;
+  }
+
+  const EXPORT = `# Q1 launch plan
+
+Owner @Marie Dupont · **[ON TRACK]**
+
+## Goals
+- [x] Beta with 20 teams
+- [ ] Launch 2027-03-02
+
+> [!NOTE]
+> Code freeze on Feb 20.
+
+\`\`\`mermaid
+flowchart LR
+  Draft --> Review --> Publish
+\`\`\``;
+
+  function cursorAt(x, y, o) { const c = $("cursor"); c.style.left = x + "px"; c.style.top = y + "px"; c.style.opacity = o; }
+
+  window.render = function (t) {
+    dots(t);
+    // horizon rises in the hook and the end card, sinks low for the product scenes
+    const up = Math.max(vis(t, 0, 6.2, 1.2), p(t, 35, 1.2));
+    $("horizon").style.top = lerp(1150, 860, easeIO(up)) + "px";
+    $("glow").style.opacity = 0.35 + 0.65 * up;
+
+    // 1. hook
+    show($("s1"), vis(t, 0, 5.6), 0);
+    [...$("s1t").children].forEach((w, i) => {
+      const k = p(t, 0.3 + i * 0.12, 0.8);
+      w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 30}px)`; w.style.filter = k < 0.98 ? `blur(${(1 - k) * 14}px)` : "none";
+    });
+    show($("s1b"), p(t, 1.8, 0.8), (1 - p(t, 1.8, 0.8)) * 16);
+    $("floats").style.opacity = vis(t, 0.2, 5.6) * 0.95;
+    [...$("floats").children].forEach((el, i) => (el.style.transform = `translate(${Math.cos(t * 0.5 + i * 2) * 10}px, ${Math.sin(t * 0.8 + i) * 16}px)`));
+
+    // 2. page + menu
+    const pg = vis(t, 5.4, 8.9);
+    show($("page1"), pg, (1 - p(t, 5.4, 0.8)) * 50, 0.96 + 0.04 * p(t, 5.4, 0.8));
+    $("cap1").style.opacity = vis(t, 5.6, 8.9);
+    const menuOn = t > 7.0;
+    $("cmenu").style.opacity = menuOn ? p(t, 7.0, 0.25) : 0;
+    $("cmenu").style.transform = `translateY(${(1 - p(t, 7.0, 0.25)) * -10}px)`;
+    $("more").classList.toggle("on", t > 6.7);
+    const cur1 = easeIO((t - 6.0) / 0.8), cur2 = easeIO((t - 7.4) / 0.7);
+    if (t > 5.8 && t < 8.8) cursorAt(lerp(lerp(900, 1595, cur1), 1470, cur2), lerp(lerp(700, 290, cur1), 410, cur2), p(t, 5.8, 0.3) * (1 - p(t, 8.5, 0.3)));
+    else cursorAt(0, 0, 0);
+
+    // 3. editor (zooms in from the menu)
+    const ed = vis(t, 8.7, 20.4);
+    const zin = p(t, 8.7, 0.9);
+    show($("editor"), ed, 0, 0.9 + 0.1 * zin, (1 - zin) * 10);
+    $("cap2").style.opacity = vis(t, 9.0, 15.6);
+    $("cap3").style.opacity = vis(t, 15.6, 20.4);
+    const hotMarkers = t > 16 && t < 20 && Math.floor((t - 16) * 2) % 2 === 0;
+    let mid = "", menu = false;
+    if (t >= MENU0 && t < MENU1) { mid = "/" + "mer".slice(0, Math.max(0, Math.floor((t - MENU0 - 0.3) * 5))); menu = true; }
+    else if (t >= MENU1) mid = INSERT.slice(0, Math.max(0, Math.floor((t - T0) * CPS)));
+    $("slash").style.opacity = menu ? 1 : 0;
+    [...$("slash").children].forEach((d, i) => (d.style.display = mid.length > 2 && i !== 2 ? "none" : "flex"));
+    const caret = t > 9.5 && t < 16.5 && Math.floor(t * 2.5) % 2 === 0 ? '<span class="caret"></span>' : "";
+    $("src").innerHTML = srcHTML(TOP, hotMarkers) + srcHTML(mid, hotMarkers) + caret + srcHTML((mid && !mid.endsWith("\n") ? "\n\n" : "") + BOTTOM, hotMarkers);
+    const typedAll = mid.length >= INSERT.length - 1 && t >= MENU1;
+    const mm = document.querySelector('[data-r="mm"]');
+    mm.style.opacity = t > MENU1 && mid.length > 20 ? 1 : 0;
+    diagramSVG($("mini"), 700, 120, typedAll ? p(t, T0 + INSERT.length / CPS, 1.6) : 0, false);
+    document.querySelectorAll("#prev .col").forEach((c) => (c.style.borderColor = hotMarkers ? "rgba(143,176,255,.9)" : "rgba(143,176,255,.3)"));
+    $("publish").style.transform = t > 19.6 && t < 20.0 ? "scale(.92)" : "none";
+
+    // 4. big diagram
+    show($("diagram"), vis(t, 20.4, 26.2), (1 - p(t, 20.4, 0.8)) * 40);
+    $("cap4").style.opacity = vis(t, 20.6, 26.2);
+    diagramSVG($("big"), 1920, 1080, p(t, 20.8, 3.2), true);
+
+    // 5. published page
+    show($("page2"), vis(t, 26.0, 31.7), (1 - p(t, 26.0, 0.8)) * 50);
+    $("cap5").style.opacity = vis(t, 26.2, 31.7);
+    show($("toast"), vis(t, 26.8, 29.8), (1 - p(t, 26.8, 0.4)) * -20);
+    $("diag").classList.toggle("hot", t > 29.4 && Math.floor((t - 29.4) * 2.2) % 2 === 0);
+
+    // 6. copy
+    show($("copy"), vis(t, 31.5, 35.6));
+    $("cap6").style.opacity = vis(t, 31.7, 35.6);
+    show($("menu2"), vis(t, 31.5, 35.2), 0, 0.96 + 0.04 * p(t, 31.5, 0.5));
+    const fly = p(t, 32.5, 1.0);
+    $("clip").style.left = 640 + fly * 600 + "px";
+    $("clip").style.top = 560 - Math.sin(fly * Math.PI) * 180 + "px";
+    $("clip").style.opacity = t > 32.4 && t < 33.8 ? 1 : 0;
+    show($("chat"), p(t, 31.9, 0.6), (1 - p(t, 31.9, 0.6)) * 30);
+    $("bubble").textContent = EXPORT.slice(0, Math.floor(clamp((t - 33.2) / 2.0) * EXPORT.length));
+
+    // 7. end card
+    const e = p(t, 35.6, 1.0);
+    show($("end"), e, (1 - e) * 30, 0.96 + 0.04 * e, (1 - e) * 10);
+  };
+  window.DURATION = DURATION;
+  const fixed = new URLSearchParams(location.search).get("t");
+  if (fixed !== null) render(Number(fixed));
+  else if (!navigator.webdriver) {
+    const t0 = performance.now();
+    const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    loop();
+  }
+</script>
+</body>
+</html>

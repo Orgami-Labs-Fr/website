@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://origami-labs.fr/</loc></url>
+  <url><loc>https://origami-labs.fr/confluence-markdown/</loc></url>
+  <url><loc>https://origami-labs.fr/confluence-markdown/support/</loc></url>
+  <url><loc>https://origami-labs.fr/confluence-markdown/privacy/</loc></url>
+  <url><loc>https://origami-labs.fr/confluence-markdown/terms/</loc></url>
   <url><loc>https://origami-labs.fr/markdown-editor/</loc></url>
   <url><loc>https://origami-labs.fr/markdown-editor/support/</loc></url>
   <url><loc>https://origami-labs.fr/markdown-editor/privacy/</loc></url>

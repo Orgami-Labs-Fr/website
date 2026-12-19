@@ -8,7 +8,8 @@ Static site for Origami Labs, served by GitHub Pages at https://origami-labs.fr.
 - `<app-slug>/`: one folder per app, with `index.html`, `icon.svg` and one subfolder per document
   (for example `markdown-editor/privacy/index.html` → https://origami-labs.fr/markdown-editor/privacy/)
 - `content/<app-slug>/*.md`: the Markdown sources of each app's documents
-- `assets/`: shared stylesheet and logo
+- `assets/`: shared stylesheet, home page motion (`home.css`, `home.js`), logo and the Geist fonts (SIL OFL)
+- `video/<app-slug>/`: source of an app's motion-design promo (`promo.html`) and its renderer (`render.mjs`, needs Playwright and ffmpeg)
 - `CNAME`: custom domain for GitHub Pages
 
 ## Editing
@@ -21,5 +22,8 @@ npm install
 npm run build
 ```
 
-To add an app: add it to `APPS` in `scripts/build.mjs`, add `<slug>/icon.svg`, and put its
-documents in `content/<slug>/`.
+To add an app: add it to `APPS` in `scripts/build.mjs`, add `<slug>/icon.svg` and `<slug>/media/`
+(promo video and poster), and put its documents in `content/<slug>/`.
+
+To re-render the Confluence promo: `node video/confluence-markdown/render.mjs` (writes
+`confluence-markdown/media/promo.mp4` and `poster.jpg`).

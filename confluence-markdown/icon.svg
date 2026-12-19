@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6E7BFF"/>
+      <stop offset="1" stop-color="#3A1FA8"/>
+    </linearGradient>
+  </defs>
+  <rect width="144" height="144" rx="32" fill="url(#g)"/>
+  <!-- The Markdown mark, as for the Jira app, on an indigo sheet -->
+  <path d="M30 98V46h14l14 18 14-18h14v52H72V68L58 86 44 68v30z" fill="#fff"/>
+  <path d="M100 46h12v28h12l-18 24-18-24h12z" fill="#fff"/>
+</svg>

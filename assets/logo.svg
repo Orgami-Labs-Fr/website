@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- A sheet folded once along the diagonal, with a vermilion seal. -->
-  <path d="M8 8h48v48z" fill="#1d1c1a"/>
-  <path d="M8 8l48 48H8z" fill="#1d1c1a" opacity=".55"/>
-  <circle cx="44" cy="20" r="7" fill="#c23b22"/>
+  <!-- A sheet folded once along the diagonal, with an electric-blue seal. -->
+  <defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C9BFF"/><stop offset="1" stop-color="#5B3CFF"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="#070914"/>
+  <path d="M12 12h40v40z" fill="#EEF1FF"/>
+  <path d="M12 12l40 40H12z" fill="#EEF1FF" opacity=".5"/>
+  <circle cx="42" cy="22" r="6" fill="url(#s)"/>
 </svg>
