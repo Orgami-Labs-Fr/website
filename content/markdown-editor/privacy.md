@@ -1,6 +1,6 @@
 # Privacy Policy — Native Markdown for Jira
 
-_Last updated: 16 December 2026_
+_Last updated: 20 December 2026_
 
 This policy explains how **Native Markdown for Jira** (the "App"), published by
 **Origami Labs** ("we"), handles data. Questions: **support@origami-labs.fr**.
@@ -26,9 +26,12 @@ for these purposes only.
 
 ## What the App stores
 
-Nothing. The App has no database and uses no Forge storage. Your Markdown exists only in
-your browser while the dialog is open. When you copy, the text goes to your device's
-clipboard and nowhere else.
+Nothing on our side. The App has no database and uses no Forge storage, and nothing is sent
+to us. While you edit, the App keeps a copy of your unsaved Markdown in your own browser's
+local storage, on your device only, so that you can restore it if the dialog closes by
+mistake. This copy is deleted when you save or discard your changes, and automatically
+after 30 days; clearing your browser's site data also removes it. When you copy, the text
+goes to your device's clipboard and nowhere else.
 
 ## Where data is processed
 
@@ -49,8 +52,8 @@ to answer you and delete it when no longer needed. We do not sell it or share it
 
 ## Your rights
 
-Since the App stores no personal data, there is nothing for us to access, correct or
-delete inside the App. For support emails, you can ask us at any time to access or delete
+Since we store no personal data, there is nothing for us to access, correct or delete
+inside the App. Unsaved drafts stay on your device and you can remove them as described above. For support emails, you can ask us at any time to access or delete
 what you sent. If you are in the EU/EEA, you also have the right to complain to your
 data-protection authority.
 
