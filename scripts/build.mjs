@@ -22,7 +22,7 @@ const DOCS = [
 const APPS = [
   {
     slug: "confluence-markdown",
-    name: "Native Markdown for Confluence",
+    name: "Native Markdown Editor for Confluence",
     short: "Confluence",
     platform: "Confluence Cloud",
     isNew: true,

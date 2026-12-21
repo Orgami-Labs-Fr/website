@@ -1,8 +1,8 @@
-# Privacy Policy — Native Markdown for Confluence
+# Privacy Policy — Native Markdown Editor for Confluence
 
-_Last updated: 20 December 2026_
+_Last updated: 21 December 2026_
 
-This policy explains how **Native Markdown for Confluence** (the "App"), published by
+This policy explains how **Native Markdown Editor for Confluence** (the "App"), published by
 **Origami Labs** ("we"), handles data. Questions: **support@origami-labs.fr**.
 
 ## Summary
@@ -15,7 +15,8 @@ Forge platform and only reads and writes Confluence content on behalf of the per
 When you open **Edit in Markdown** or **Copy as Markdown** on a page or blog post, the App,
 acting as you and with your Confluence permissions, reads that page's title, body, version
 number and attachment names and links. When you click **Publish**, it writes the new title
-and body back to that page as a new version.
+and body back to that page as a new version. An image you paste or drop in the editor is
+attached to that page right away, as you, so that the page can show it.
 
 When you open **Diagrams** under a page title, the App reads that page's body to draw its
 Mermaid diagrams in your browser.
@@ -25,7 +26,8 @@ permissions) to suggest people to mention; it only uses their name and account i
 create the mention.
 
 The App requests the Confluence scopes `read:page:confluence`, `write:page:confluence`,
-`read:attachment:confluence` and `read:content-details:confluence` for these purposes only.
+`read:attachment:confluence`, `write:attachment:confluence` and
+`read:content-details:confluence` for these purposes only.
 
 ## What the App stores
 

@@ -1,8 +1,8 @@
-# End User Terms — Native Markdown for Confluence
+# End User Terms — Native Markdown Editor for Confluence
 
 _Last updated: 19 December 2026_
 
-These terms apply to your use of **Native Markdown for Confluence** (the "App"), published by
+These terms apply to your use of **Native Markdown Editor for Confluence** (the "App"), published by
 **Origami Labs** ("we"). By installing or using the App you agree to them. If you use the App
 on behalf of an organisation, you agree on its behalf.
 
