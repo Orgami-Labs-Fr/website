@@ -1,4 +1,4 @@
-# Support & documentation — Native Markdown for Confluence
+# Support & documentation — Native Markdown Editor for Confluence
 
 **Contact:** support@origami-labs.fr. We answer in English or French, usually within 2 business
 days. Please include your site URL (`xxx.atlassian.net`), a link to the page and a screenshot.
@@ -48,6 +48,12 @@ Page layouts (columns) and expand blocks appear as blue markers, such as `▦ Co
 can edit. The markers are forgiving: if you delete an end marker, the block closes before
 the next layout or at the end of the page; if you delete a start marker, the text stays.
 Nothing is lost.
+
+## Images and pasted text
+
+Paste a screenshot or drop an image in the editor: it is attached to the page and shown as a
+grey chip, then published as a normal Confluence image. Text pasted from Google Docs, Word
+or a web page is turned into Markdown.
 
 ## Grey chips
 
