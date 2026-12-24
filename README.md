@@ -22,6 +22,10 @@ npm install
 npm run build
 ```
 
+`content/legal.md` is the legal notice of the site, published at `/legal/`.
+
+An app with an `fr` entry in `APPS` also has a French version: `content/<slug>/fr/*.md` → `/<slug>/fr/…`.
+
 To add an app: add it to `APPS` in `scripts/build.mjs`, add `<slug>/icon.svg` and `<slug>/media/`
 (promo video and poster), and put its documents in `content/<slug>/`.
 
