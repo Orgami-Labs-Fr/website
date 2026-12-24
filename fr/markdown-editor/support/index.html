@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide et documentation — Native Markdown for Jira | Origami Labs</title>
+<meta name="description" content="Aide : Native Markdown for Jira, par Origami Labs.">
+<meta name="theme-color" content="#04050d">
+<link rel="canonical" href="https://origami-labs.fr/fr/markdown-editor/support/">
+<link rel="alternate" hreflang="en" href="https://origami-labs.fr/markdown-editor/support/">
+<link rel="alternate" hreflang="fr" href="https://origami-labs.fr/fr/markdown-editor/support/">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:title" content="Aide et documentation — Native Markdown for Jira | Origami Labs">
+<meta property="og:description" content="Aide : Native Markdown for Jira, par Origami Labs.">
+<meta property="og:url" content="https://origami-labs.fr/fr/markdown-editor/support/">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site-header"><div class="bar">
+  <a class="brand" href="/fr/"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="seal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C9BFF"/><stop offset="1" stop-color="#5B3CFF"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0e24"/><path d="M12 12h40v40z" fill="#EEF1FF"/><path d="M12 12l40 40H12z" fill="#EEF1FF" opacity=".5"/><circle cx="42" cy="22" r="6" fill="url(#seal)"/></svg><span>Origami Labs</span></a>
+  <nav class="nav"><a href="/fr/confluence-markdown/">Confluence</a><a href="/fr/markdown-editor/">Jira</a><a href="/fr/relance-devis/">Shopify</a><a href="/fr/#principles">Studio</a><a class="lang" href="/markdown-editor/support/" hreflang="en" lang="en" aria-label="English">EN</a><a class="cta" href="mailto:support@origami-labs.fr">Contact</a></nav>
+</div></header>
+<div class="page-glow" aria-hidden="true"></div>
+<main class="wrap narrow">
+<article class="doc">
+  <div class="crumbs"><a href="/fr/">Origami Labs</a> / <a href="/fr/markdown-editor/">Native Markdown for Jira</a> / Aide</div>
+  <nav class="doc-nav"><a href="/fr/markdown-editor/">Présentation</a><a href="/fr/markdown-editor/support/" aria-current="page">Aide</a><a href="/fr/markdown-editor/privacy/">Confidentialité</a><a href="/fr/markdown-editor/terms/">Conditions</a></nav>
+  <h1>Aide et documentation — Native Markdown for Jira</h1>
+<p><strong>Contact :</strong> <a href="mailto:support@origami-labs.fr">support@origami-labs.fr</a>. Nous répondons en français ou en anglais, en général sous
+2 jours ouvrés. Indiquez l&#39;adresse de votre site (<code>xxx.atlassian.net</code>), la clé du ticket et une capture
+d&#39;écran.</p>
+<p>Cette page garde les noms anglais des boutons de l&#39;app.</p>
+<h2>Pour commencer</h2>
+<ol>
+<li>Ouvrez un ticket.</li>
+<li>Cliquez sur <strong>•••</strong> (en haut à droite), puis sur <strong>Edit in Markdown</strong> pour modifier la description, ou
+sur <strong>Copy as Markdown</strong> pour copier le ticket.</li>
+<li>Dans l&#39;éditeur, écrivez en Markdown à gauche. L&#39;aperçu est à droite. <strong>Save</strong> (ou <code>Ctrl/⌘ + Entrée</code>)
+enregistre le vrai champ Description du ticket.</li>
+</ol>
+<h2>Menu d&#39;insertion</h2>
+<p>Tapez <code>/</code> en début de ligne ou après un espace pour ouvrir le menu d&#39;insertion, comme dans l&#39;éditeur de
+Jira : mention, statut, date, emoji, titre, listes, liste de tâches, bloc de code, citation, panneaux
+d&#39;information et d&#39;avertissement, tableau, séparateur. Continuez à taper pour filtrer (<code>/sta</code> → Status),
+puis appuyez sur Entrée pour insérer. Le menu écrit le Markdown à votre place : pas besoin d&#39;apprendre la
+syntaxe ci-dessous.</p>
+<h2>Ce que vous pouvez écrire</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Markdown</th>
+<th>Dans Jira</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>## Titre</code></td>
+<td>Titre</td>
+</tr>
+<tr>
+<td><code>**gras**</code>, <code>_italique_</code>, <code>~~barré~~</code>, <code>`code`</code></td>
+<td>Mise en forme du texte</td>
+</tr>
+<tr>
+<td><code>[texte](https://…)</code></td>
+<td>Lien</td>
+</tr>
+<tr>
+<td><code>https://…</code> tapé tel quel</td>
+<td>Lien intelligent</td>
+</tr>
+<tr>
+<td><code>- élément</code>, <code>1. élément</code> (décalez pour imbriquer)</td>
+<td>Listes</td>
+</tr>
+<tr>
+<td><code>- [ ] à faire</code> / <code>- [x] fait</code></td>
+<td>Liste de tâches</td>
+</tr>
+<tr>
+<td><code>```js</code> … <code>```</code></td>
+<td>Bloc de code</td>
+</tr>
+<tr>
+<td><code>&gt; citation</code></td>
+<td>Citation</td>
+</tr>
+<tr>
+<td><code>&gt; [!NOTE]</code>, <code>[!TIP]</code>, <code>[!WARNING]</code>, <code>[!CAUTION]</code>, <code>[!IMPORTANT]</code></td>
+<td>Panneaux info, succès, avertissement, erreur, note</td>
+</tr>
+<tr>
+<td>Tableaux <code>| a | b |</code></td>
+<td>Tableau</td>
+</tr>
+<tr>
+<td><code>---</code></td>
+<td>Séparateur</td>
+</tr>
+<tr>
+<td><code>![alt](https://…/image.png)</code></td>
+<td>Image externe</td>
+</tr>
+<tr>
+<td><code>@</code> puis choisissez une personne → <code>@[Marie Dupont]</code></td>
+<td>Mention</td>
+</tr>
+<tr>
+<td><code>:status[EN REVUE]{color=yellow}</code> (couleurs : neutral, purple, blue, red, yellow, green)</td>
+<td>Statut</td>
+</tr>
+<tr>
+<td><code>:date[2026-12-24]</code></td>
+<td>Date</td>
+</tr>
+<tr>
+<td><code>:rocket:</code> (tapez <code>:</code> pour chercher)</td>
+<td>Emoji</td>
+</tr>
+</tbody></table></div>
+<h2>Mentions</h2>
+<p>Tapez <code>@</code> et choisissez une personne dans les suggestions : l&#39;éditeur écrit <code>@[Son nom]</code>. Vous pouvez
+copier, déplacer ou supprimer une mention comme du texte normal. Un nom tapé à la main que l&#39;app ne peut
+pas associer à une personne bloque l&#39;enregistrement : une mention ne devient donc jamais du simple texte
+sans que vous le sachiez.</p>
+<h2>Pastilles grises</h2>
+<p>Certains éléments de Jira n&#39;ont pas d&#39;équivalent en Markdown : images jointes, blocs dépliables, tableaux
+avec cellules fusionnées ou colorées, texte souligné ou coloré, emojis personnalisés. Ils apparaissent
+sous forme de <strong>pastilles grises</strong> et sont enregistrés tels quels. Vous pouvez déplacer une pastille ou la
+supprimer avec un retour arrière, mais pas modifier son contenu. Pour cela, utilisez l&#39;éditeur normal de
+Jira.</p>
+<h2>Questions fréquentes</h2>
+<p><strong>Mon contenu change-t-il si j&#39;ouvre et j&#39;enregistre sans rien modifier ?</strong>
+Non. Vous retrouvez exactement la même description.</p>
+<p><strong>Quelqu&#39;un a modifié le ticket pendant que j&#39;écrivais.</strong>
+L&#39;app n&#39;écrase pas sa modification. Copiez votre texte, cliquez sur <strong>Reload</strong>, puis refaites votre
+modification.</p>
+<p><strong>Je ne vois pas « Edit in Markdown ».</strong>
+Ce bouton apparaît seulement si vous pouvez modifier le ticket. <strong>Copy as Markdown</strong> est disponible pour
+toutes les personnes qui peuvent le voir.</p>
+<p><strong>L&#39;éditeur est en lecture seule, avec un bandeau jaune.</strong>
+La licence de l&#39;app est inactive sur votre site, ou un administrateur ne vous a pas donné accès. Contactez
+un administrateur Jira.</p>
+<p><strong>La copie indique que le presse-papiers est bloqué.</strong>
+Certains navigateurs le bloquent dans les fenêtres de Jira. Le Markdown est alors sélectionné pour vous :
+appuyez sur <code>Ctrl+C</code> (<code>⌘C</code> sur Mac).</p>
+<p><strong>Puis-je modifier les commentaires en Markdown ?</strong>
+Pas encore. C&#39;est prévu.</p>
+<p><strong>Comment annuler un enregistrement ?</strong>
+Ouvrez l&#39;historique du ticket : Jira conserve chaque modification de la description.</p>
+
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="card">
+    <div><a class="brand" href="/fr/"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="seal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C9BFF"/><stop offset="1" stop-color="#5B3CFF"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0e24"/><path d="M12 12h40v40z" fill="#EEF1FF"/><path d="M12 12l40 40H12z" fill="#EEF1FF" opacity=".5"/><circle cx="42" cy="22" r="6" fill="url(#seal)"/></svg><span>Origami Labs</span></a><p>Des petites apps soignées pour Atlassian et Shopify, pliées avec soin en France.</p></div>
+    <div><h4>Confluence</h4><ul><li><a href="/fr/confluence-markdown/">Présentation</a></li><li><a href="/fr/confluence-markdown/support/">Aide</a></li><li><a href="/fr/confluence-markdown/privacy/">Confidentialité</a></li><li><a href="/fr/confluence-markdown/terms/">Conditions</a></li></ul></div>
+    <div><h4>Jira</h4><ul><li><a href="/fr/markdown-editor/">Présentation</a></li><li><a href="/fr/markdown-editor/support/">Aide</a></li><li><a href="/fr/markdown-editor/privacy/">Confidentialité</a></li><li><a href="/fr/markdown-editor/terms/">Conditions</a></li></ul></div>
+    <div><h4>Shopify</h4><ul><li><a href="/fr/relance-devis/">Présentation</a></li><li><a href="/fr/relance-devis/support/">Aide</a></li><li><a href="/fr/relance-devis/privacy/">Confidentialité</a></li><li><a href="/fr/relance-devis/terms/">Conditions</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:support@origami-labs.fr">support@origami-labs.fr</a></li><li><a href="/fr/#apps">Toutes les apps</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Origami Labs · <a href="/fr/legal/">Mentions légales</a></span><span>Sans affiliation avec Atlassian ni Shopify. Jira et Confluence sont des marques d'Atlassian. Shopify est une marque de Shopify Inc.</span></div>
+</div></footer>
+</body>
+</html>

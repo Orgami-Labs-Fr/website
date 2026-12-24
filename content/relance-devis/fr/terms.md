@@ -58,7 +58,7 @@ responsable du traitement et nous sommes son sous-traitant.
 | Finalité | Relancer les devis impayés et mesurer les paiements obtenus |
 | Personnes concernées | Clients du marchand qui ont reçu un devis |
 | Données | Identifiants, numéros, montants, dates et statuts des devis et commandes |
-| Durée | Celle de l'installation, puis les délais d'effacement de la [politique de confidentialité](/relance-devis/fr/privacy/) |
+| Durée | Celle de l'installation, puis les délais d'effacement de la [politique de confidentialité](/fr/relance-devis/privacy/) |
 
 Nous nous engageons à :
 

@@ -22,12 +22,14 @@ npm install
 npm run build
 ```
 
-`content/legal.md` is the legal notice of the site, published at `/legal/`.
-
-An app with an `fr` entry in `APPS` also has a French version: `content/<slug>/fr/*.md` → `/<slug>/fr/…`.
+The whole site exists in English (`/…`) and French (`/fr/…`). The texts of the site are in `T` and those of the
+apps in `APPS`, both in `scripts/build.mjs`. The French documents are in `content/<slug>/fr/`, and the legal
+notice in `content/legal.md` and `content/fr/legal.md`.
 
 To add an app: add it to `APPS` in `scripts/build.mjs`, add `<slug>/icon.svg` and `<slug>/media/`
-(promo video and poster), and put its documents in `content/<slug>/`.
+(promo video and poster), and put its documents in `content/<slug>/` and `content/<slug>/fr/`.
+
+To re-render the Relance Devis promo, in both languages: `node video/relance-devis/render.mjs`.
 
 To re-render the Confluence promo: `node video/confluence-markdown/render.mjs` (writes
 `confluence-markdown/media/promo.mp4` and `poster.jpg`).
