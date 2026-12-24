@@ -3,7 +3,8 @@
 //
 // To add an app: add an entry to APPS below, put its icon at <slug>/icon.svg,
 // its video at <slug>/media/, and its Markdown documents at content/<slug>/<doc>.md.
-// Each document is published at https://origami-labs.fr/<slug>/<doc>/.
+// Each document is published at https://origami-labs.fr/<slug>/<doc>/, and its French version,
+// content/<slug>/fr/<doc>.md, at https://origami-labs.fr/fr/<slug>/<doc>/.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,39 +14,53 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://origami-labs.fr";
 const EMAIL = "support@origami-labs.fr";
 
-const DOCS = [
-  { file: "support", label: "Support" },
-  { file: "privacy", label: "Privacy" },
-  { file: "terms", label: "Terms" },
-];
+const LANGS = ["en", "fr"];
+const DOCS = ["support", "privacy", "terms"];
 
+// name, short, platform, store and slug are shared; `en` and `fr` hold what is translated.
 const APPS = [
   {
     slug: "confluence-markdown",
     name: "Native Markdown Editor for Confluence",
     short: "Confluence",
     platform: "Confluence Cloud",
+    store: "Atlassian Marketplace",
     isNew: true,
-    tagline: "Edit any Confluence page in Markdown, published as a real page. No macro.",
-    summary:
-      "Open any page or blog post in Markdown, with a live preview and Mermaid diagrams, and publish it back as a new version of the real page. Layouts, expands and macros are kept, and anyone can still edit the page without the app.",
-    tags: ["Confluence Cloud", "Mermaid", "Forge"],
-    marketplace: null, // Atlassian Marketplace URL, once listed
+    marketplace: null, // store URL, once listed
     video: { src: "media/promo.mp4", poster: "media/poster.jpg" }, // relative to the app folder
-    docs: DOCS,
+    en: {
+      tagline: "Edit any Confluence page in Markdown, published as a real page. No macro.",
+      summary:
+        "Open any page or blog post in Markdown, with a live preview and Mermaid diagrams, and publish it back as a new version of the real page. Layouts, expands and macros are kept, and anyone can still edit the page without the app.",
+      tags: ["Confluence Cloud", "Mermaid", "Forge"],
+    },
+    fr: {
+      tagline: "Modifiez vos pages Confluence en Markdown, publiées comme de vraies pages. Sans macro.",
+      summary:
+        "Ouvrez une page ou un article de blog en Markdown, avec aperçu en direct et diagrammes Mermaid, puis publiez-le comme nouvelle version de la vraie page. Mises en page, blocs dépliables et macros sont conservés, et tout le monde peut encore modifier la page sans l'app.",
+      tags: ["Confluence Cloud", "Mermaid", "Forge"],
+    },
   },
   {
     slug: "markdown-editor",
     name: "Native Markdown for Jira",
     short: "Jira",
     platform: "Jira Cloud",
-    tagline: "Write and edit Jira descriptions in Markdown, saved as native Jira content.",
-    summary:
-      "Edit any issue description in plain Markdown with a live preview, and copy issues as clean Markdown for docs, READMEs and AI assistants. Mentions, images and statuses are preserved.",
-    tags: ["Jira Cloud", "Free up to 10 users", "Forge"],
+    store: "Atlassian Marketplace",
     marketplace: null,
     video: { src: "media/promo.mp4", poster: "media/poster.jpg" },
-    docs: DOCS,
+    en: {
+      tagline: "Write and edit Jira descriptions in Markdown, saved as native Jira content.",
+      summary:
+        "Edit any issue description in plain Markdown with a live preview, and copy issues as clean Markdown for docs, READMEs and AI assistants. Mentions, images and statuses are preserved.",
+      tags: ["Jira Cloud", "Free up to 10 users", "Forge"],
+    },
+    fr: {
+      tagline: "Écrivez et modifiez vos descriptions Jira en Markdown, enregistrées comme du contenu Jira natif.",
+      summary:
+        "Modifiez la description de vos tickets en Markdown, avec un aperçu en direct, et copiez vos tickets en Markdown propre pour vos docs, vos README et vos assistants IA. Mentions, images et statuts sont conservés.",
+      tags: ["Jira Cloud", "Gratuit jusqu'à 10 utilisateurs", "Forge"],
+    },
   },
   {
     slug: "relance-devis",
@@ -54,26 +69,117 @@ const APPS = [
     platform: "Shopify",
     store: "Shopify App Store",
     isNew: true,
-    tagline: "Automatic reminders for unpaid Shopify quotes.",
-    summary:
-      "Follows the draft orders you send as quotes, and reminds customers after 3, 7 and 14 days. Reminders stop as soon as the quote is paid or deleted. You choose the delays and messages, and the app never reads your customers' e-mail addresses.",
-    tags: ["Shopify", "Draft orders", "EN / FR"],
-    marketplace: null, // Shopify App Store URL, once listed
-    image: { src: "media/reminders.svg", alt: "A quote gets its first reminder on day 3 and is paid on day 5, so the reminders of days 7 and 14 are not sent." },
-    docs: DOCS,
-    // French version, published at /<slug>/fr/ from content/<slug>/fr/
+    marketplace: null,
+    video: { src: "media/promo.mp4", poster: "media/poster.jpg" },
+    en: {
+      tagline: "Automatic reminders for unpaid Shopify quotes.",
+      summary:
+        "Follows the draft orders you send as quotes, and reminds customers after 3, 7 and 14 days. Reminders stop as soon as the quote is paid or deleted. You choose the delays and messages, and the app never reads your customers' e-mail addresses.",
+      tags: ["Shopify", "Draft orders", "EN / FR"],
+    },
     fr: {
       tagline: "Des relances automatiques pour vos devis Shopify non payés.",
       summary:
-        "L'application suit les commandes provisoires que vous envoyez comme devis et relance vos clients après 3, 7 et 14 jours. Les relances s'arrêtent dès que le devis est payé ou supprimé. Vous choisissez les délais et les messages, et l'application ne lit jamais l'adresse e-mail de vos clients.",
-      docs: [
-        { file: "support", label: "Aide" },
-        { file: "privacy", label: "Confidentialité" },
-        { file: "terms", label: "Conditions" },
-      ],
+        "L'app suit les commandes provisoires que vous envoyez comme devis et relance vos clients après 3, 7 et 14 jours. Les relances s'arrêtent dès que le devis est payé ou supprimé. Vous choisissez les délais et les messages, et l'app ne lit jamais l'adresse e-mail de vos clients.",
+      tags: ["Shopify", "Commandes provisoires", "EN / FR"],
+      video: { src: "media/promo-fr.mp4", poster: "media/poster-fr.jpg" },
     },
   },
 ];
+
+// Texts of the site itself.
+const T = {
+  en: {
+    overview: "Overview",
+    support: "Support",
+    privacy: "Privacy",
+    terms: "Terms",
+    studio: "Studio",
+    contact: "Contact",
+    allApps: "All apps",
+    legal: "Legal notice",
+    footer: "Small, polished apps for Atlassian and Shopify, folded with care in France.",
+    trademarks: "Not affiliated with Atlassian or Shopify. Jira and Confluence are trademarks of Atlassian. Shopify is a trademark of Shopify Inc.",
+    homeTitle: "Origami Labs — small, polished apps for Atlassian and Shopify",
+    homeDescription: "Origami Labs is a small studio making focused, carefully crafted apps for Jira, Confluence and Shopify.",
+    hero: ["Small tools,", "folded with care."],
+    lede: "A small studio making focused apps for Jira, Confluence and Shopify. Each one does a single job, quietly and well, and only uses the data it needs.",
+    explore: "Explore the apps",
+    contactUs: "Contact us",
+    features: [
+      ["layers", "Works in place", "Your pages, issues and quotes stay in Atlassian or Shopify. No lock-in."],
+      ["cloud", "Atlassian and Shopify", "Apps for Jira, Confluence and Shopify stores."],
+      ["lock", "Only what is needed", "Minimal data access, no ads, no tracking."],
+      ["chat", "A real person", "Support from the people who build the apps, EN or FR."],
+    ],
+    apps: "Apps",
+    appsHeading: ["One job each.", "For Atlassian and Shopify."],
+    appsText: "Write Jira and Confluence content in Markdown, and get unpaid Shopify quotes moving again.",
+    isNew: "New",
+    discover: "Discover",
+    how: "How we fold",
+    howHeading: ["Three folds.", "Nothing more."],
+    principles: [
+      ["One fold at a time", "Each app solves one problem completely, without menus you'll never open."],
+      ["Only what it needs", "Each app asks for the least data possible, and its privacy policy says exactly what it uses. No tracking."],
+      ["A real person", "Questions go straight to the people who build the apps, in English or French."],
+    ],
+    hello: "Say hello",
+    helloHeading: "A question, an idea, a bug?",
+    helloText: "Write to us. We usually answer within two business days.",
+    demo: (name) => `${name} demo`,
+    availableOn: (platform, store) => `Available for ${platform} on the ${store}`,
+    comingSoon: (platform, store) => `Available for ${platform}, coming soon to the ${store}`,
+    questions: "Questions:",
+    docDescription: (label, name) => `${label} for ${name}, by Origami Labs.`,
+    legalDescription: "Legal notice of the website origami-labs.fr.",
+  },
+  fr: {
+    overview: "Présentation",
+    support: "Aide",
+    privacy: "Confidentialité",
+    terms: "Conditions",
+    studio: "Studio",
+    contact: "Contact",
+    allApps: "Toutes les apps",
+    legal: "Mentions légales",
+    footer: "Des petites apps soignées pour Atlassian et Shopify, pliées avec soin en France.",
+    trademarks: "Sans affiliation avec Atlassian ni Shopify. Jira et Confluence sont des marques d'Atlassian. Shopify est une marque de Shopify Inc.",
+    homeTitle: "Origami Labs — des petites apps soignées pour Atlassian et Shopify",
+    homeDescription: "Origami Labs est un petit studio qui crée des apps simples et soignées pour Jira, Confluence et Shopify.",
+    hero: ["De petits outils,", "pliés avec soin."],
+    lede: "Un petit studio qui crée des apps pour Jira, Confluence et Shopify. Chacune fait une seule chose, bien et sans bruit, avec le strict minimum de données.",
+    explore: "Découvrir les apps",
+    contactUs: "Nous écrire",
+    features: [
+      ["layers", "Rien à déplacer", "Vos pages, tickets et devis restent dans Atlassian ou Shopify."],
+      ["cloud", "Atlassian et Shopify", "Des apps pour Jira, Confluence et les boutiques Shopify."],
+      ["lock", "Le strict nécessaire", "Un minimum de données, sans publicité ni suivi."],
+      ["chat", "Une vraie personne", "Le support, c'est nous, en français ou en anglais."],
+    ],
+    apps: "Apps",
+    appsHeading: ["Une app, une tâche.", "Pour Atlassian et Shopify."],
+    appsText: "Écrivez en Markdown dans Jira et Confluence, et relancez vos devis Shopify non payés.",
+    isNew: "Nouveau",
+    discover: "Découvrir",
+    how: "Notre façon de plier",
+    howHeading: ["Trois plis.", "Rien de plus."],
+    principles: [
+      ["Un pli à la fois", "Chaque app règle un seul problème, entièrement, sans menus que vous n'ouvrirez jamais."],
+      ["Le strict nécessaire", "Chaque app demande le moins de données possible, et sa politique de confidentialité dit exactement lesquelles. Aucun suivi."],
+      ["Une vraie personne", "Vos questions arrivent directement à ceux qui créent les apps, en français ou en anglais."],
+    ],
+    hello: "Dites bonjour",
+    helloHeading: "Une question, une idée, un bug ?",
+    helloText: "Écrivez-nous. Nous répondons en général sous deux jours ouvrés.",
+    demo: (name) => `Démonstration de ${name}`,
+    availableOn: (platform, store) => `Disponible pour ${platform} sur ${store}`,
+    comingSoon: (platform, store) => `Pour ${platform}, bientôt disponible sur ${store}`,
+    questions: "Questions :",
+    docDescription: (label, name) => `${label} : ${name}, par Origami Labs.`,
+    legalDescription: "Mentions légales du site origami-labs.fr.",
+  },
+};
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -87,25 +193,35 @@ const ICON = {
   chat: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
 };
 
-function header() {
+// Every page exists in both languages: English at /…, French at /fr/….
+const url = (lang, path = "") => `/${lang === "en" ? "" : `${lang}/`}${path}`;
+const appUrl = (lang, app, doc = "") => url(lang, `${app.slug}/${doc ? `${doc}/` : ""}`);
+const other = (lang) => (lang === "en" ? "fr" : "en");
+
+function header(lang, path) {
+  const t = T[lang];
+  const to = other(lang);
   return `<header class="site-header"><div class="bar">
-  <a class="brand" href="/">${MARK}<span>Origami Labs</span></a>
-  <nav class="nav">${APPS.map((a) => `<a href="/${a.slug}/">${a.short}</a>`).join("")}<a href="/#principles">Studio</a><a class="cta" href="mailto:${EMAIL}">Contact</a></nav>
+  <a class="brand" href="${url(lang)}">${MARK}<span>Origami Labs</span></a>
+  <nav class="nav">${APPS.map((a) => `<a href="${appUrl(lang, a)}">${a.short}</a>`).join("")}<a href="${url(lang)}#principles">${t.studio}</a><a class="lang" href="${url(to, path)}" hreflang="${to}" lang="${to}" aria-label="${to === "fr" ? "Français" : "English"}">${to.toUpperCase()}</a><a class="cta" href="mailto:${EMAIL}">${t.contact}</a></nav>
 </div></header>`;
 }
 
-function footer() {
+function footer(lang) {
+  const t = T[lang];
   return `<footer class="site-footer"><div class="wrap">
   <div class="card">
-    <div><a class="brand" href="/">${MARK}<span>Origami Labs</span></a><p>Small, polished apps for Atlassian and Shopify, folded with care in France.</p></div>
-${APPS.map((a) => `    <div><h4>${a.short}</h4><ul><li><a href="/${a.slug}/">Overview</a></li>${a.docs.map((d) => `<li><a href="/${a.slug}/${d.file}/">${d.label}</a></li>`).join("")}</ul></div>`).join("\n")}
-    <div><h4>Contact</h4><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="/#apps">All apps</a></li></ul></div>
+    <div><a class="brand" href="${url(lang)}">${MARK}<span>Origami Labs</span></a><p>${t.footer}</p></div>
+${APPS.map((a) => `    <div><h4>${a.short}</h4><ul><li><a href="${appUrl(lang, a)}">${t.overview}</a></li>${DOCS.map((d) => `<li><a href="${appUrl(lang, a, d)}">${t[d]}</a></li>`).join("")}</ul></div>`).join("\n")}
+    <div><h4>${t.contact}</h4><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="${url(lang)}#apps">${t.allApps}</a></li></ul></div>
   </div>
-  <div class="legal"><span>© ${new Date().getFullYear()} Origami Labs · <a href="/legal/" hreflang="fr">Mentions légales</a></span><span>Not affiliated with Atlassian or Shopify. Jira and Confluence are trademarks of Atlassian. Shopify is a trademark of Shopify Inc.</span></div>
+  <div class="legal"><span>© ${new Date().getFullYear()} Origami Labs · <a href="${url(lang, "legal/")}">${t.legal}</a></span><span>${t.trademarks}</span></div>
 </div></footer>`;
 }
 
-function page({ title, description, path, body, home = false, lang = "en" }) {
+// `path` is the English path without its leading slash, such as "legal/".
+function page({ lang, path, title, description, body, home = false }) {
+  const canonical = `${SITE}${url(lang, path)}`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -114,19 +230,20 @@ function page({ title, description, path, body, home = false, lang = "en" }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#04050d">
-<link rel="canonical" href="${SITE}${path}">
+<link rel="canonical" href="${canonical}">
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${url(l, path)}">`).join("\n")}
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 ${home ? '<link rel="stylesheet" href="/assets/home.css">\n' : ""}<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${SITE}${path}">
+<meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website">
 </head>
 <body${home ? ' class="home"' : ""}>
-${header()}
+${header(lang, path)}
 ${home ? body : `<div class="page-glow" aria-hidden="true"></div>\n<main class="wrap narrow">\n${body}\n</main>`}
-${footer()}
+${footer(lang)}
 ${home ? '<script src="/assets/home.js" defer></script>\n' : ""}</body>
 </html>
 `;
@@ -139,86 +256,73 @@ function write(rel, html) {
   console.log("wrote", rel);
 }
 
+const urls = []; // for the sitemap
+function writePage(options) {
+  const path = url(options.lang, options.path);
+  urls.push(path);
+  write(`${path.slice(1)}index.html`, page(options));
+}
+
 const btn = (href, label, primary = false) =>
   `<a class="btn${primary ? " primary" : ""}" href="${esc(href)}">${label}<span class="arrow">${ICON.arrow}</span></a>`;
 const link = (href, label) => `<a class="btn" href="${esc(href)}">${label}</a>`;
 
-function video(app, attrs) {
-  if (!app.video) return "";
-  return `<video ${attrs} muted loop playsinline preload="metadata" poster="/${app.slug}/${app.video.poster}" aria-label="${esc(app.name)} demo"><source src="/${app.slug}/${app.video.src}" type="video/mp4"></video>`;
+function video(app, lang, attrs) {
+  const { src, poster } = app[lang].video || app.video;
+  return `<video ${attrs} muted loop playsinline preload="metadata" poster="/${app.slug}/${poster}" aria-label="${esc(T[lang].demo(app.name))}"><source src="/${app.slug}/${src}" type="video/mp4"></video>`;
 }
 
-function image(app) {
-  return `<img src="/${app.slug}/${app.image.src}" alt="${esc(app.image.alt)}" width="960" height="540">`;
+function docNav(app, lang, current) {
+  return `<nav class="doc-nav">${["", ...DOCS].map((d) => `<a href="${appUrl(lang, app, d)}"${d === current ? ' aria-current="page"' : ""}>${T[lang][d || "overview"]}</a>`).join("")}</nav>`;
 }
 
-function docNav(app, current, lang = "en") {
-  const fr = lang === "fr";
-  const base = `/${app.slug}/${fr ? "fr/" : ""}`;
-  const docs = fr ? app.fr.docs : app.docs;
-  const items = [{ href: base, label: fr ? "Présentation" : "Overview", key: "" }, ...docs.map((d) => ({ href: `${base}${d.file}/`, label: d.label, key: d.file }))];
-  const nav = `<nav class="doc-nav">${items.map((i) => `<a href="${i.href}"${i.key === current ? ' aria-current="page"' : ""}>${i.label}</a>`).join("")}</nav>`;
-  if (!app.fr) return nav;
-  const other = `/${app.slug}/${fr ? "" : "fr/"}${current ? `${current}/` : ""}`;
-  return `${nav}\n  <p class="lang"><a href="${other}" hreflang="${fr ? "en" : "fr"}" lang="${fr ? "en" : "fr"}">${fr ? "Read in English" : "Lire en français"}</a></p>`;
-}
-
-function renderMarkdown(md) {
+function readMarkdown(...path) {
+  const md = readFileSync(join(ROOT, "content", ...path), "utf8");
   // Wrap tables so they scroll on small screens. GFM already autolinks URLs and emails.
-  return marked
+  const html = marked
     .parse(md)
     .replace(/<table>/g, '<div class="table-wrap"><table>')
     .replace(/<\/table>/g, "</table></div>");
+  return { title: md.match(/^#\s+(.+)$/m)[1], html };
 }
 
 // Home
 const words = (text, from = 0) => text.split(" ").map((w, i) => `<span class="word" style="--i:${from + i}">${w}</span>`).join(" ");
-const FEATURES = [
-  { icon: "layers", title: "Works in place", text: "Your pages, issues and quotes stay in Atlassian or Shopify. No lock-in." },
-  { icon: "cloud", title: "Atlassian and Shopify", text: "Apps for Jira, Confluence and Shopify stores." },
-  { icon: "lock", title: "Only what is needed", text: "Minimal data access, no ads, no tracking." },
-  { icon: "chat", title: "A real person", text: "Support from the people who build the apps, EN or FR." },
-];
-write(
-  "index.html",
-  page({
-    home: true,
-    title: "Origami Labs — small, polished apps for Atlassian and Shopify",
-    description: "Origami Labs is a small studio making focused, carefully crafted apps for Jira, Confluence and Shopify.",
-    path: "/",
-    body: `<section class="hero">
+function home(lang) {
+  const t = T[lang];
+  return `<section class="hero">
   <canvas id="dots" aria-hidden="true"></canvas>
   <div class="horizon" aria-hidden="true"></div>
   <div class="rim" aria-hidden="true"></div>
   <canvas id="crane" aria-hidden="true"></canvas>
   <div class="wrap copy">
     <span class="badge">${ICON.sparkle}Origami Labs · 折紙</span>
-    <h1>${words("Small tools,")} ${words("folded with care.", 2)}</h1>
-    <p class="lede">A small studio making focused apps for Jira, Confluence and Shopify. Each one does a single job, quietly and well, and only uses the data it needs.</p>
-    <div class="actions">${btn("#apps", "Explore the apps", true)}${link(`mailto:${EMAIL}`, "Contact us")}</div>
+    <h1>${words(t.hero[0])} ${words(t.hero[1], t.hero[0].split(" ").length)}</h1>
+    <p class="lede">${t.lede}</p>
+    <div class="actions">${btn("#apps", t.explore, true)}${link(`mailto:${EMAIL}`, t.contactUs)}</div>
   </div>
   <div class="features"><div class="wrap grid">
-${FEATURES.map((f, i) => `    <div class="feature" style="--i:${i}"><span class="ico">${ICON[f.icon]}</span><div><b>${f.title}</b><span>${f.text}</span></div></div>`).join("\n")}
+${t.features.map(([icon, title, text], i) => `    <div class="feature" style="--i:${i}"><span class="ico">${ICON[icon]}</span><div><b>${title}</b><span>${text}</span></div></div>`).join("\n")}
   </div></div>
 </section>
 
 <main class="wrap">
 <section id="apps" class="section">
   <div class="section-head reveal">
-    <span class="badge">${ICON.sparkle}Apps</span>
-    <h2>One job each. <span class="muted">For Atlassian and Shopify.</span></h2>
-    <p>Write Jira and Confluence content in Markdown, and get unpaid Shopify quotes moving again.</p>
+    <span class="badge">${ICON.sparkle}${t.apps}</span>
+    <h2>${t.appsHeading[0]} <span class="muted">${t.appsHeading[1]}</span></h2>
+    <p>${t.appsText}</p>
   </div>
   <div class="apps">
 ${APPS.map(
   (a, i) => `    <article class="app-card glass reveal" style="--d:${i * 0.08}s">
       <div class="info">
-        <div class="tag">${a.isNew ? '<span class="new">New</span>' : ""}${a.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-        <h3><img src="/${a.slug}/icon.svg" alt=""><a href="/${a.slug}/">${esc(a.name)}</a></h3>
-        <p>${esc(a.summary)}</p>
-        <div class="links">${btn(`/${a.slug}/`, "Discover", true)}${a.marketplace ? link(a.marketplace, "Marketplace") : ""}${a.docs.map((d) => link(`/${a.slug}/${d.file}/`, d.label)).join("")}</div>
+        <div class="tag">${a.isNew ? `<span class="new">${t.isNew}</span>` : ""}${a[lang].tags.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+        <h3><img src="/${a.slug}/icon.svg" alt=""><a href="${appUrl(lang, a)}">${esc(a.name)}</a></h3>
+        <p>${esc(a[lang].summary)}</p>
+        <div class="links">${btn(appUrl(lang, a), t.discover, true)}${a.marketplace ? link(a.marketplace, a.store) : ""}${DOCS.map((d) => link(appUrl(lang, a, d), t[d])).join("")}</div>
       </div>
-      ${a.video || a.image ? `<div class="media"><div class="frame">${a.video ? video(a, "data-autoplay") : image(a)}</div></div>` : ""}
+      <div class="media"><div class="frame">${video(a, lang, "data-autoplay")}</div></div>
     </article>`
 ).join("\n")}
   </div>
@@ -226,140 +330,92 @@ ${APPS.map(
 
 <section id="principles" class="section">
   <div class="section-head center reveal">
-    <span class="badge">${ICON.sparkle}How we fold</span>
-    <h2>Three folds. <span class="muted">Nothing more.</span></h2>
+    <span class="badge">${ICON.sparkle}${t.how}</span>
+    <h2>${t.howHeading[0]} <span class="muted">${t.howHeading[1]}</span></h2>
   </div>
   <div class="principles">
-    <div class="principle glass reveal"><span class="kanji" aria-hidden="true">一</span><span class="num">01</span><h3>One fold at a time</h3><p>Each app solves one problem completely, without menus you'll never open.</p></div>
-    <div class="principle glass reveal" style="--d:.08s"><span class="kanji" aria-hidden="true">二</span><span class="num">02</span><h3>Only what it needs</h3><p>Each app asks for the least data possible, and its privacy policy says exactly what it uses. No tracking.</p></div>
-    <div class="principle glass reveal" style="--d:.16s"><span class="kanji" aria-hidden="true">三</span><span class="num">03</span><h3>A real person</h3><p>Questions go straight to the people who build the apps, in English or French.</p></div>
+${t.principles.map(([title, text], i) => `    <div class="principle glass reveal"${i ? ` style="--d:${["", ".08s", ".16s"][i]}"` : ""}><span class="kanji" aria-hidden="true">${"一二三"[i]}</span><span class="num">0${i + 1}</span><h3>${title}</h3><p>${text}</p></div>`).join("\n")}
   </div>
 </section>
 
 <section class="section">
   <div class="cta-card reveal">
     <div>
-      <span class="badge">${ICON.chat}Say hello</span>
-      <h2>A question, an idea, a bug?</h2>
-      <p>Write to us. We usually answer within two business days.</p>
+      <span class="badge">${ICON.chat}${t.hello}</span>
+      <h2>${t.helloHeading}</h2>
+      <p>${t.helloText}</p>
     </div>
     ${btn(`mailto:${EMAIL}`, EMAIL, true)}
   </div>
 </section>
-</main>`,
-  })
-);
-
-// Apps
-for (const app of APPS) {
-  const store = app.store || "Atlassian Marketplace";
-  write(
-    `${app.slug}/index.html`,
-    page({
-      title: `${app.name} — Origami Labs`,
-      description: app.tagline,
-      path: `/${app.slug}/`,
-      body: `<article class="doc">
-  <div class="crumbs"><a href="/">Origami Labs</a> / ${esc(app.name)}</div>
-  <div class="app-head"><img src="/${app.slug}/icon.svg" alt=""><h1>${esc(app.name)}</h1></div>
-  ${docNav(app, "")}
-  <p class="lead">${esc(app.tagline)}</p>
-  <p>${esc(app.summary)}</p>
-  ${app.image ? `<div class="video-wrap">${image(app)}</div>` : ""}
-  ${app.video ? `<div class="video-wrap">${video(app, "controls")}</div>` : ""}
-  <p>Available for ${esc(app.platform)}${app.marketplace ? ` on the <a href="${esc(app.marketplace)}">${store}</a>` : `, coming soon to the ${store}`}. Questions: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-</article>`,
-    })
-  );
-
-  for (const doc of app.docs) {
-    const md = readFileSync(join(ROOT, "content", app.slug, `${doc.file}.md`), "utf8");
-    const title = (md.match(/^#\s+(.+)$/m) || [, doc.label])[1];
-    write(
-      `${app.slug}/${doc.file}/index.html`,
-      page({
-        title: `${title} | Origami Labs`,
-        description: `${doc.label} for ${app.name}, by Origami Labs.`,
-        path: `/${app.slug}/${doc.file}/`,
-        body: `<article class="doc">
-  <div class="crumbs"><a href="/">Origami Labs</a> / <a href="/${app.slug}/">${esc(app.name)}</a> / ${doc.label}</div>
-  ${docNav(app, doc.file)}
-  ${renderMarkdown(md)}
-</article>`,
-      })
-    );
-  }
+</main>`;
 }
 
-// French version of the apps that have one
-for (const app of APPS.filter((a) => a.fr)) {
-  const crumbs = `<a href="/">Origami Labs</a> / `;
-  write(
-    `${app.slug}/fr/index.html`,
-    page({
-      lang: "fr",
-      title: `${app.name} — Origami Labs`,
-      description: app.fr.tagline,
-      path: `/${app.slug}/fr/`,
-      body: `<article class="doc">
-  <div class="crumbs">${crumbs}${esc(app.name)}</div>
-  <div class="app-head"><img src="/${app.slug}/icon.svg" alt=""><h1>${esc(app.name)}</h1></div>
-  ${docNav(app, "", "fr")}
-  <p class="lead">${esc(app.fr.tagline)}</p>
-  <p>${esc(app.fr.summary)}</p>
-  <p>${app.marketplace ? `Disponible sur le <a href="${esc(app.marketplace)}">${app.store}</a>` : `Bientôt disponible sur le ${app.store}`}. Questions : <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
-</article>`,
-    })
-  );
-  for (const doc of app.fr.docs) {
-    const md = readFileSync(join(ROOT, "content", app.slug, "fr", `${doc.file}.md`), "utf8");
-    const title = (md.match(/^#\s+(.+)$/m) || [, doc.label])[1];
-    write(
-      `${app.slug}/fr/${doc.file}/index.html`,
-      page({
-        lang: "fr",
-        title: `${title} | Origami Labs`,
-        description: `${doc.label} : ${app.name}, par Origami Labs.`,
-        path: `/${app.slug}/fr/${doc.file}/`,
-        body: `<article class="doc">
-  <div class="crumbs">${crumbs}<a href="/${app.slug}/fr/">${esc(app.name)}</a> / ${doc.label}</div>
-  ${docNav(app, doc.file, "fr")}
-  ${renderMarkdown(md)}
-</article>`,
-      })
-    );
-  }
-}
+for (const lang of LANGS) {
+  const t = T[lang];
+  const root = `<a href="${url(lang)}">Origami Labs</a>`;
+  writePage({ lang, path: "", home: true, title: t.homeTitle, description: t.homeDescription, body: home(lang) });
 
-// Legal notice
-write(
-  "legal/index.html",
-  page({
-    lang: "fr",
-    title: "Mentions légales | Origami Labs",
-    description: "Mentions légales du site origami-labs.fr.",
-    path: "/legal/",
+  for (const app of APPS) {
+    const store = app.marketplace ? `<a href="${esc(app.marketplace)}">${app.store}</a>` : app.store;
+    const availability = (app.marketplace ? t.availableOn : t.comingSoon)(esc(app.platform), store);
+    writePage({
+      lang,
+      path: `${app.slug}/`,
+      title: `${app.name} — Origami Labs`,
+      description: app[lang].tagline,
+      body: `<article class="doc">
+  <div class="crumbs">${root} / ${esc(app.name)}</div>
+  <div class="app-head"><img src="/${app.slug}/icon.svg" alt=""><h1>${esc(app.name)}</h1></div>
+  ${docNav(app, lang, "")}
+  <p class="lead">${esc(app[lang].tagline)}</p>
+  <p>${esc(app[lang].summary)}</p>
+  <div class="video-wrap">${video(app, lang, "controls")}</div>
+  <p>${availability}. ${t.questions} <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+</article>`,
+    });
+
+    for (const doc of DOCS) {
+      const { title, html } = readMarkdown(app.slug, ...(lang === "en" ? [] : [lang]), `${doc}.md`);
+      writePage({
+        lang,
+        path: `${app.slug}/${doc}/`,
+        title: `${title} | Origami Labs`,
+        description: t.docDescription(t[doc], app.name),
+        body: `<article class="doc">
+  <div class="crumbs">${root} / <a href="${appUrl(lang, app)}">${esc(app.name)}</a> / ${t[doc]}</div>
+  ${docNav(app, lang, doc)}
+  ${html}
+</article>`,
+      });
+    }
+  }
+
+  writePage({
+    lang,
+    path: "legal/",
+    title: `${t.legal} | Origami Labs`,
+    description: t.legalDescription,
     body: `<article class="doc">
-  <div class="crumbs"><a href="/">Origami Labs</a> / Mentions légales</div>
-  ${renderMarkdown(readFileSync(join(ROOT, "content", "legal.md"), "utf8"))}
+  <div class="crumbs">${root} / ${t.legal}</div>
+  ${readMarkdown(...(lang === "en" ? [] : [lang]), "legal.md").html}
 </article>`,
-  })
-);
+  });
+}
 
-// 404
+// 404: one file for the whole site, so in both languages
 write(
   "404.html",
   page({
+    lang: "en",
+    path: "",
     title: "Page not found — Origami Labs",
     description: "This page does not exist.",
-    path: "/404.html",
-    body: `<article class="doc" style="text-align:center;padding-top:200px"><span class="badge">${ICON.sparkle}404</span><h1 style="margin-top:20px">This page folded away.</h1><p><a href="/">Back to the home page</a></p></article>`,
+    body: `<article class="doc" style="text-align:center;padding-top:200px"><span class="badge">${ICON.sparkle}404</span><h1 style="margin-top:20px">This page folded away.</h1><p><a href="/">Back to the home page</a></p><p lang="fr">Cette page n'existe pas. <a href="/fr/">Retour à l'accueil</a></p></article>`,
   })
 );
 
 // Sitemap
-const appUrls = (base, docs) => [base, ...docs.map((d) => `${base}${d.file}/`)];
-const urls = ["/", ...APPS.flatMap((a) => [...appUrls(`/${a.slug}/`, a.docs), ...(a.fr ? appUrls(`/${a.slug}/fr/`, a.fr.docs) : [])]), "/legal/"];
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>

@@ -74,4 +74,4 @@ We undertake to:
 
 We announce significant changes to these terms at least 30 days in advance. French law applies. In case of
 dispute, the parties first look for an amicable solution. Failing that, the competent French courts have
-jurisdiction. If the versions differ, the [French version](/relance-devis/fr/terms/) prevails.
+jurisdiction. If the versions differ, the [French version](/fr/relance-devis/terms/) prevails.
