@@ -47,6 +47,32 @@ const APPS = [
     video: { src: "media/promo.mp4", poster: "media/poster.jpg" },
     docs: DOCS,
   },
+  {
+    slug: "relance-devis",
+    name: "Relance Devis",
+    short: "Shopify",
+    platform: "Shopify",
+    store: "Shopify App Store",
+    isNew: true,
+    tagline: "Automatic reminders for unpaid Shopify quotes.",
+    summary:
+      "Follows the draft orders you send as quotes, and reminds customers after 3, 7 and 14 days. Reminders stop as soon as the quote is paid or deleted. You choose the delays and messages, and the app never reads your customers' e-mail addresses.",
+    tags: ["Shopify", "Draft orders", "EN / FR"],
+    marketplace: null, // Shopify App Store URL, once listed
+    image: { src: "media/reminders.svg", alt: "A quote gets its first reminder on day 3 and is paid on day 5, so the reminders of days 7 and 14 are not sent." },
+    docs: DOCS,
+    // French version, published at /<slug>/fr/ from content/<slug>/fr/
+    fr: {
+      tagline: "Des relances automatiques pour vos devis Shopify non payés.",
+      summary:
+        "L'application suit les commandes provisoires que vous envoyez comme devis et relance vos clients après 3, 7 et 14 jours. Les relances s'arrêtent dès que le devis est payé ou supprimé. Vous choisissez les délais et les messages, et l'application ne lit jamais l'adresse e-mail de vos clients.",
+      docs: [
+        { file: "support", label: "Aide" },
+        { file: "privacy", label: "Confidentialité" },
+        { file: "terms", label: "Conditions" },
+      ],
+    },
+  },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -71,17 +97,17 @@ function header() {
 function footer() {
   return `<footer class="site-footer"><div class="wrap">
   <div class="card">
-    <div><a class="brand" href="/">${MARK}<span>Origami Labs</span></a><p>Small, polished apps for the Atlassian cloud, folded with care in France.</p></div>
+    <div><a class="brand" href="/">${MARK}<span>Origami Labs</span></a><p>Small, polished apps for Atlassian and Shopify, folded with care in France.</p></div>
 ${APPS.map((a) => `    <div><h4>${a.short}</h4><ul><li><a href="/${a.slug}/">Overview</a></li>${a.docs.map((d) => `<li><a href="/${a.slug}/${d.file}/">${d.label}</a></li>`).join("")}</ul></div>`).join("\n")}
     <div><h4>Contact</h4><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="/#apps">All apps</a></li></ul></div>
   </div>
-  <div class="legal"><span>© ${new Date().getFullYear()} Origami Labs</span><span>Not affiliated with Atlassian. Jira and Confluence are trademarks of Atlassian.</span></div>
+  <div class="legal"><span>© ${new Date().getFullYear()} Origami Labs · <a href="/legal/" hreflang="fr">Mentions légales</a></span><span>Not affiliated with Atlassian or Shopify. Jira and Confluence are trademarks of Atlassian. Shopify is a trademark of Shopify Inc.</span></div>
 </div></footer>`;
 }
 
-function page({ title, description, path, body, home = false }) {
+function page({ title, description, path, body, home = false, lang = "en" }) {
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -122,9 +148,19 @@ function video(app, attrs) {
   return `<video ${attrs} muted loop playsinline preload="metadata" poster="/${app.slug}/${app.video.poster}" aria-label="${esc(app.name)} demo"><source src="/${app.slug}/${app.video.src}" type="video/mp4"></video>`;
 }
 
-function docNav(app, current) {
-  const items = [{ href: `/${app.slug}/`, label: "Overview", key: "" }, ...app.docs.map((d) => ({ href: `/${app.slug}/${d.file}/`, label: d.label, key: d.file }))];
-  return `<nav class="doc-nav">${items.map((i) => `<a href="${i.href}"${i.key === current ? ' aria-current="page"' : ""}>${i.label}</a>`).join("")}</nav>`;
+function image(app) {
+  return `<img src="/${app.slug}/${app.image.src}" alt="${esc(app.image.alt)}" width="960" height="540">`;
+}
+
+function docNav(app, current, lang = "en") {
+  const fr = lang === "fr";
+  const base = `/${app.slug}/${fr ? "fr/" : ""}`;
+  const docs = fr ? app.fr.docs : app.docs;
+  const items = [{ href: base, label: fr ? "Présentation" : "Overview", key: "" }, ...docs.map((d) => ({ href: `${base}${d.file}/`, label: d.label, key: d.file }))];
+  const nav = `<nav class="doc-nav">${items.map((i) => `<a href="${i.href}"${i.key === current ? ' aria-current="page"' : ""}>${i.label}</a>`).join("")}</nav>`;
+  if (!app.fr) return nav;
+  const other = `/${app.slug}/${fr ? "" : "fr/"}${current ? `${current}/` : ""}`;
+  return `${nav}\n  <p class="lang"><a href="${other}" hreflang="${fr ? "en" : "fr"}" lang="${fr ? "en" : "fr"}">${fr ? "Read in English" : "Lire en français"}</a></p>`;
 }
 
 function renderMarkdown(md) {
@@ -138,17 +174,17 @@ function renderMarkdown(md) {
 // Home
 const words = (text, from = 0) => text.split(" ").map((w, i) => `<span class="word" style="--i:${from + i}">${w}</span>`).join(" ");
 const FEATURES = [
-  { icon: "layers", title: "Native content", text: "Pages and issues stay real Atlassian content. No lock-in." },
-  { icon: "cloud", title: "Runs on Atlassian", text: "Built on Forge. No servers of ours in the loop." },
-  { icon: "lock", title: "Nothing stored", text: "No database, no tracking, no analytics of our own." },
+  { icon: "layers", title: "Works in place", text: "Your pages, issues and quotes stay in Atlassian or Shopify. No lock-in." },
+  { icon: "cloud", title: "Atlassian and Shopify", text: "Apps for Jira, Confluence and Shopify stores." },
+  { icon: "lock", title: "Only what is needed", text: "Minimal data access, no ads, no tracking." },
   { icon: "chat", title: "A real person", text: "Support from the people who build the apps, EN or FR." },
 ];
 write(
   "index.html",
   page({
     home: true,
-    title: "Origami Labs — small, polished tools for the Atlassian cloud",
-    description: "Origami Labs is a small studio making focused, carefully crafted apps for Jira and Confluence on the Atlassian Marketplace.",
+    title: "Origami Labs — small, polished apps for Atlassian and Shopify",
+    description: "Origami Labs is a small studio making focused, carefully crafted apps for Jira, Confluence and Shopify.",
     path: "/",
     body: `<section class="hero">
   <canvas id="dots" aria-hidden="true"></canvas>
@@ -158,7 +194,7 @@ write(
   <div class="wrap copy">
     <span class="badge">${ICON.sparkle}Origami Labs · 折紙</span>
     <h1>${words("Small tools,")} ${words("folded with care.", 2)}</h1>
-    <p class="lede">A small studio making focused apps for Jira and Confluence. Each one does a single job, quietly and well, and keeps your data where it belongs.</p>
+    <p class="lede">A small studio making focused apps for Jira, Confluence and Shopify. Each one does a single job, quietly and well, and only uses the data it needs.</p>
     <div class="actions">${btn("#apps", "Explore the apps", true)}${link(`mailto:${EMAIL}`, "Contact us")}</div>
   </div>
   <div class="features"><div class="wrap grid">
@@ -170,8 +206,8 @@ ${FEATURES.map((f, i) => `    <div class="feature" style="--i:${i}"><span class=
 <section id="apps" class="section">
   <div class="section-head reveal">
     <span class="badge">${ICON.sparkle}Apps</span>
-    <h2>Markdown, natively. <span class="muted">Across Jira and Confluence.</span></h2>
-    <p>Write the way your team already writes, and keep everything as real Atlassian content.</p>
+    <h2>One job each. <span class="muted">For Atlassian and Shopify.</span></h2>
+    <p>Write Jira and Confluence content in Markdown, and get unpaid Shopify quotes moving again.</p>
   </div>
   <div class="apps">
 ${APPS.map(
@@ -182,7 +218,7 @@ ${APPS.map(
         <p>${esc(a.summary)}</p>
         <div class="links">${btn(`/${a.slug}/`, "Discover", true)}${a.marketplace ? link(a.marketplace, "Marketplace") : ""}${a.docs.map((d) => link(`/${a.slug}/${d.file}/`, d.label)).join("")}</div>
       </div>
-      ${a.video ? `<div class="media"><div class="frame">${video(a, "data-autoplay")}</div></div>` : ""}
+      ${a.video || a.image ? `<div class="media"><div class="frame">${a.video ? video(a, "data-autoplay") : image(a)}</div></div>` : ""}
     </article>`
 ).join("\n")}
   </div>
@@ -195,7 +231,7 @@ ${APPS.map(
   </div>
   <div class="principles">
     <div class="principle glass reveal"><span class="kanji" aria-hidden="true">一</span><span class="num">01</span><h3>One fold at a time</h3><p>Each app solves one problem completely, without menus you'll never open.</p></div>
-    <div class="principle glass reveal" style="--d:.08s"><span class="kanji" aria-hidden="true">二</span><span class="num">02</span><h3>Nothing leaves</h3><p>Our apps run on Atlassian's platform. No servers of ours, no tracking.</p></div>
+    <div class="principle glass reveal" style="--d:.08s"><span class="kanji" aria-hidden="true">二</span><span class="num">02</span><h3>Only what it needs</h3><p>Each app asks for the least data possible, and its privacy policy says exactly what it uses. No tracking.</p></div>
     <div class="principle glass reveal" style="--d:.16s"><span class="kanji" aria-hidden="true">三</span><span class="num">03</span><h3>A real person</h3><p>Questions go straight to the people who build the apps, in English or French.</p></div>
   </div>
 </section>
@@ -216,6 +252,7 @@ ${APPS.map(
 
 // Apps
 for (const app of APPS) {
+  const store = app.store || "Atlassian Marketplace";
   write(
     `${app.slug}/index.html`,
     page({
@@ -228,8 +265,9 @@ for (const app of APPS) {
   ${docNav(app, "")}
   <p class="lead">${esc(app.tagline)}</p>
   <p>${esc(app.summary)}</p>
+  ${app.image ? `<div class="video-wrap">${image(app)}</div>` : ""}
   ${app.video ? `<div class="video-wrap">${video(app, "controls")}</div>` : ""}
-  <p>Available for ${esc(app.platform)}${app.marketplace ? ` on the <a href="${esc(app.marketplace)}">Atlassian Marketplace</a>` : ", coming soon to the Atlassian Marketplace"}. Questions: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+  <p>Available for ${esc(app.platform)}${app.marketplace ? ` on the <a href="${esc(app.marketplace)}">${store}</a>` : `, coming soon to the ${store}`}. Questions: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
 </article>`,
     })
   );
@@ -253,6 +291,61 @@ for (const app of APPS) {
   }
 }
 
+// French version of the apps that have one
+for (const app of APPS.filter((a) => a.fr)) {
+  const crumbs = `<a href="/">Origami Labs</a> / `;
+  write(
+    `${app.slug}/fr/index.html`,
+    page({
+      lang: "fr",
+      title: `${app.name} — Origami Labs`,
+      description: app.fr.tagline,
+      path: `/${app.slug}/fr/`,
+      body: `<article class="doc">
+  <div class="crumbs">${crumbs}${esc(app.name)}</div>
+  <div class="app-head"><img src="/${app.slug}/icon.svg" alt=""><h1>${esc(app.name)}</h1></div>
+  ${docNav(app, "", "fr")}
+  <p class="lead">${esc(app.fr.tagline)}</p>
+  <p>${esc(app.fr.summary)}</p>
+  <p>${app.marketplace ? `Disponible sur le <a href="${esc(app.marketplace)}">${app.store}</a>` : `Bientôt disponible sur le ${app.store}`}. Questions : <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+</article>`,
+    })
+  );
+  for (const doc of app.fr.docs) {
+    const md = readFileSync(join(ROOT, "content", app.slug, "fr", `${doc.file}.md`), "utf8");
+    const title = (md.match(/^#\s+(.+)$/m) || [, doc.label])[1];
+    write(
+      `${app.slug}/fr/${doc.file}/index.html`,
+      page({
+        lang: "fr",
+        title: `${title} | Origami Labs`,
+        description: `${doc.label} : ${app.name}, par Origami Labs.`,
+        path: `/${app.slug}/fr/${doc.file}/`,
+        body: `<article class="doc">
+  <div class="crumbs">${crumbs}<a href="/${app.slug}/fr/">${esc(app.name)}</a> / ${doc.label}</div>
+  ${docNav(app, doc.file, "fr")}
+  ${renderMarkdown(md)}
+</article>`,
+      })
+    );
+  }
+}
+
+// Legal notice
+write(
+  "legal/index.html",
+  page({
+    lang: "fr",
+    title: "Mentions légales | Origami Labs",
+    description: "Mentions légales du site origami-labs.fr.",
+    path: "/legal/",
+    body: `<article class="doc">
+  <div class="crumbs"><a href="/">Origami Labs</a> / Mentions légales</div>
+  ${renderMarkdown(readFileSync(join(ROOT, "content", "legal.md"), "utf8"))}
+</article>`,
+  })
+);
+
 // 404
 write(
   "404.html",
@@ -265,7 +358,8 @@ write(
 );
 
 // Sitemap
-const urls = ["/", ...APPS.flatMap((a) => [`/${a.slug}/`, ...a.docs.map((d) => `/${a.slug}/${d.file}/`)])];
+const appUrls = (base, docs) => [base, ...docs.map((d) => `${base}${d.file}/`)];
+const urls = ["/", ...APPS.flatMap((a) => [...appUrls(`/${a.slug}/`, a.docs), ...(a.fr ? appUrls(`/${a.slug}/fr/`, a.fr.docs) : [])]), "/legal/"];
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
