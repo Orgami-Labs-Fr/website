@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Geist, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101736"/><stop offset="1" stop-color="#070918"/></linearGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="130" y1="280" x2="830" y2="280"><stop offset="0" stop-color="#7C9BFF"/><stop offset="1" stop-color="#3FC7A0"/></linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <text x="80" y="112" fill="#fff" font-size="34" font-weight="600">Quote #1042</text>
+  <text x="80" y="148" fill="#9AA5D6" font-size="20">Sent, waiting for payment</text>
+  <text x="880" y="112" fill="#fff" font-size="34" font-weight="600" text-anchor="end">€480.00</text>
+  <path d="M130 280h700" stroke="url(#line)" stroke-width="4"/>
+  <g text-anchor="middle" font-size="20">
+    <g fill="#0b0e24" stroke="#7C9BFF" stroke-width="4"><circle cx="130" cy="280" r="26"/><circle cx="363" cy="280" r="26"/><circle cx="596" cy="280" r="26"/></g>
+    <circle cx="830" cy="280" r="30" fill="#3FC7A0"/>
+    <path d="M817 281l9 9 18-19" fill="none" stroke="#06231d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><path d="M119 272h22v16h-22zl11 9 11-9"/><path d="M352 272h22v16h-22zl11 9 11-9"/><path d="M585 272h22v16h-22zl11 9 11-9"/></g>
+    <g fill="#fff" font-weight="600"><text x="130" y="348">Quote sent</text><text x="363" y="348">Reminder 1</text><text x="596" y="348">Reminder 2</text><text x="830" y="348">Paid</text></g>
+    <g fill="#9AA5D6" font-size="18"><text x="130" y="376">Day 0</text><text x="363" y="376">Day 3</text><text x="596" y="376">Day 7</text><text x="830" y="376">Reminders stop</text></g>
+  </g>
+</svg>

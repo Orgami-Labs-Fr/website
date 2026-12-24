@@ -23,7 +23,8 @@ npm run build
 ```
 
 To add an app: add it to `APPS` in `scripts/build.mjs`, add `<slug>/icon.svg` and `<slug>/media/`
-(promo video and poster), and put its documents in `content/<slug>/`.
+(promo video and poster, or a still picture set as `image`), and put its documents in `content/<slug>/`.
+To also publish an app's pages in French, fill its `fr` entry and add `content/<slug>/fr/` (see `relance-devis`).
 
 To re-render the Confluence promo: `node video/confluence-markdown/render.mjs` (writes
 `confluence-markdown/media/promo.mp4` and `poster.jpg`).

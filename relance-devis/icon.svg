@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3FC7A0"/>
+      <stop offset="1" stop-color="#0E5F6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="144" height="144" rx="32" fill="url(#g)"/>
+  <!-- A folded envelope with a reminder dot -->
+  <path d="M28 48h80v54H28z" fill="#fff"/>
+  <path d="M28 48l40 32 40-32z" fill="#0E5F6B" opacity=".28"/>
+  <path d="M28 48l40 32 40-32" fill="none" stroke="#0E5F6B" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="108" cy="46" r="15" fill="#FFB84D" stroke="#fff" stroke-width="5"/>
+</svg>
