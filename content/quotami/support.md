@@ -1,4 +1,4 @@
-# Support & documentation — Relance Devis
+# Support & documentation — Quotami
 
 **Contact:** support@origami-labs.fr. We answer in English or French, usually within 2 business
 days. Please include your store domain (`xxx.myshopify.com`), the draft order number and a
@@ -6,7 +6,7 @@ screenshot. Do not send your customers' personal data.
 
 ## Getting started
 
-1. Open **Relance Devis** in your Shopify admin. Reminders are paused when you install it.
+1. Open **Quotami** in your Shopify admin. Reminders are paused when you install it.
 2. Read the three messages in **Settings** and adapt them to your tone.
 3. Go back to the dashboard and click **Turn on reminders**.
 

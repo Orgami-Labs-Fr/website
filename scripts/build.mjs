@@ -63,8 +63,8 @@ const APPS = [
     },
   },
   {
-    slug: "relance-devis",
-    name: "Relance Devis",
+    slug: "quotami",
+    name: "Quotami",
     short: "Shopify",
     platform: "Shopify",
     store: "Shopify App Store",

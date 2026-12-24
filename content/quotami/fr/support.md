@@ -1,4 +1,4 @@
-# Aide et documentation — Relance Devis
+# Aide et documentation — Quotami
 
 **Contact :** support@origami-labs.fr. Nous répondons en français ou en anglais, en général sous
 2 jours ouvrés. Indiquez le domaine de votre boutique (`xxx.myshopify.com`), le numéro de la
@@ -6,7 +6,7 @@ commande provisoire et une capture d'écran. N'envoyez pas de données personnel
 
 ## Pour commencer
 
-1. Ouvrez **Relance Devis** dans votre admin Shopify. Les relances sont en pause à l'installation.
+1. Ouvrez **Quotami** dans votre admin Shopify. Les relances sont en pause à l'installation.
 2. Relisez les trois messages dans les **Réglages** et adaptez-les à votre ton.
 3. Revenez au tableau de bord et cliquez sur **Activer les relances**.
 

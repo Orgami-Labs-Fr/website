@@ -1,8 +1,8 @@
-# Politique de confidentialité — Relance Devis
+# Politique de confidentialité — Quotami
 
 _Dernière mise à jour : 24 décembre 2026_
 
-**Relance Devis** (l'« Application ») relance automatiquement les devis Shopify non payés. Elle
+**Quotami** (l'« Application ») relance automatiquement les devis Shopify non payés. Elle
 est éditée sous le nom commercial **Origami Labs** par Nicolas Laffargue EI, 10 Clos de
 l'Helianthe, 31470 Fontenilles, France, SIREN 994 006 450. Contact : **support@origami-labs.fr**.
 

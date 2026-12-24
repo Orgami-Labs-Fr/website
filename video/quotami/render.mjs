@@ -1,6 +1,6 @@
 // Renders promo.html to the app's videos and posters, in English (promo.mp4, poster.jpg) and
 // French (promo-fr.mp4, poster-fr.jpg). Needs Playwright (with Chromium) and ffmpeg.
-//   node video/relance-devis/render.mjs [--lang en|fr] [--fps 30] [--frames 3,12.5,30]   (stills only)
+//   node video/quotami/render.mjs [--lang en|fr] [--fps 30] [--frames 3,12.5,30]   (stills only)
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -9,7 +9,7 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const outDir = path.join(dir, "../../relance-devis/media");
+const outDir = path.join(dir, "../../quotami/media");
 const arg = (name, def) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : def; };
 const fps = Number(arg("--fps", 30));
 const stills = arg("--frames", null);

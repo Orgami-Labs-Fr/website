@@ -1,8 +1,8 @@
-# Privacy Policy — Relance Devis
+# Privacy Policy — Quotami
 
 _Last updated: 24 December 2026_
 
-**Relance Devis** (the "App") automatically sends reminders for unpaid Shopify quotes. It is
+**Quotami** (the "App") automatically sends reminders for unpaid Shopify quotes. It is
 published under the trade name **Origami Labs** by Nicolas Laffargue EI, 10 Clos de l'Helianthe,
 31470 Fontenilles, France, company number (SIREN) 994 006 450. Contact:
 **support@origami-labs.fr**.

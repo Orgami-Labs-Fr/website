@@ -29,7 +29,7 @@ notice in `content/legal.md` and `content/fr/legal.md`.
 To add an app: add it to `APPS` in `scripts/build.mjs`, add `<slug>/icon.svg` and `<slug>/media/`
 (promo video and poster), and put its documents in `content/<slug>/` and `content/<slug>/fr/`.
 
-To re-render the Relance Devis promo, in both languages: `node video/relance-devis/render.mjs`.
+To re-render the Quotami promo, in both languages: `node video/quotami/render.mjs`.
 
 To re-render the Confluence promo: `node video/confluence-markdown/render.mjs` (writes
 `confluence-markdown/media/promo.mp4` and `poster.jpg`).

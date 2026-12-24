@@ -1,4 +1,4 @@
-# Terms of Use — Relance Devis
+# Terms of Use — Quotami
 
 _Last updated: 24 December 2026_
 
@@ -6,7 +6,7 @@ _Last updated: 24 December 2026_
 
 These terms apply between Nicolas Laffargue EI, trading as **Origami Labs** (10 Clos de l'Helianthe,
 31470 Fontenilles, France, company number (SIREN) 994 006 450), and the merchant who installs
-**Relance Devis** (the "App") for their business. By installing the App, you accept these terms.
+**Quotami** (the "App") for their business. By installing the App, you accept these terms.
 
 ## 2. Service
 
@@ -55,7 +55,7 @@ controller and we are their processor.
 | Purpose | Send reminders for unpaid quotes and measure the resulting payments |
 | People concerned | The merchant's customers who received a quote |
 | Data | IDs, numbers, amounts, dates and statuses of quotes and orders |
-| Duration | While the App is installed, then the retention periods of the [privacy policy](/relance-devis/privacy/) |
+| Duration | While the App is installed, then the retention periods of the [privacy policy](/quotami/privacy/) |
 
 We undertake to:
 
@@ -74,4 +74,4 @@ We undertake to:
 
 We announce significant changes to these terms at least 30 days in advance. French law applies. In case of
 dispute, the parties first look for an amicable solution. Failing that, the competent French courts have
-jurisdiction. If the versions differ, the [French version](/fr/relance-devis/terms/) prevails.
+jurisdiction. If the versions differ, the [French version](/fr/quotami/terms/) prevails.

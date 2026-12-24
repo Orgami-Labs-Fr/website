@@ -1,4 +1,4 @@
-# Conditions d'utilisation — Relance Devis
+# Conditions d'utilisation — Quotami
 
 _Dernière mise à jour : 24 décembre 2026_
 
@@ -6,7 +6,7 @@ _Dernière mise à jour : 24 décembre 2026_
 
 Ces conditions s'appliquent entre Nicolas Laffargue EI, exerçant sous le nom **Origami Labs**
 (10 Clos de l'Helianthe, 31470 Fontenilles, France, SIREN 994 006 450), et le marchand qui installe
-**Relance Devis** (l'« Application ») pour son activité professionnelle. Installer l'Application vaut
+**Quotami** (l'« Application ») pour son activité professionnelle. Installer l'Application vaut
 acceptation de ces conditions.
 
 ## 2. Service
@@ -58,7 +58,7 @@ responsable du traitement et nous sommes son sous-traitant.
 | Finalité | Relancer les devis impayés et mesurer les paiements obtenus |
 | Personnes concernées | Clients du marchand qui ont reçu un devis |
 | Données | Identifiants, numéros, montants, dates et statuts des devis et commandes |
-| Durée | Celle de l'installation, puis les délais d'effacement de la [politique de confidentialité](/fr/relance-devis/privacy/) |
+| Durée | Celle de l'installation, puis les délais d'effacement de la [politique de confidentialité](/fr/quotami/privacy/) |
 
 Nous nous engageons à :
 
