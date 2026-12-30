@@ -1,37 +1,37 @@
-# Mentions légales
+# Legal notice
 
-_Legal notice, in French as required by French law. Questions: support@origami-labs.fr_
+_This is a translation. The [French version](/fr/legal/) prevails._
 
-## Éditeur
+## Publisher
 
-Le site origami-labs.fr est édité sous le nom commercial **Origami Labs** par :
+The website origami-labs.fr is published under the trade name **Origami Labs** by:
 
-- **Nicolas Laffargue EI**, entrepreneur individuel
+- **Nicolas Laffargue EI**, sole trader (_entrepreneur individuel_)
 - 10 Clos de l'Helianthe, 31470 Fontenilles, France
-- SIRET : 994 006 450 00013
-- TVA non applicable, article 293 B du CGI
-- E-mail : support@origami-labs.fr
+- Company number (SIRET): 994 006 450 00013
+- VAT not applicable, article 293 B of the French tax code (CGI)
+- E-mail: support@origami-labs.fr
 
-Directeur de la publication : Nicolas Laffargue.
+Publication director: Nicolas Laffargue.
 
-## Hébergeur
+## Host
 
-GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
-Contact : https://support.github.com
+GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.
+Contact: https://support.github.com
 
-## Données personnelles
+## Personal data
 
-Ce site n'utilise ni cookies, ni outil de mesure d'audience. GitHub peut enregistrer l'adresse IP des
-visiteurs pour des raisons de sécurité, selon sa
-[politique de confidentialité](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+This website uses no cookies and no analytics. GitHub may log visitors' IP addresses for security
+reasons, under its
+[privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
-Si vous nous écrivez, nous utilisons votre adresse uniquement pour vous répondre. Vous pouvez demander
-l'accès à vos données ou leur suppression à support@origami-labs.fr, et adresser une réclamation à la
-[CNIL](https://www.cnil.fr).
+If you write to us, we only use your address to answer you. You can ask to access or delete your data at
+support@origami-labs.fr, and complain to the [CNIL](https://www.cnil.fr), the French data-protection
+authority.
 
-Chaque application a sa propre politique de confidentialité, accessible en bas de page.
+Each app has its own privacy policy, linked at the bottom of every page.
 
-## Marques
+## Trademarks
 
-Origami Labs n'est affilié ni à Atlassian, ni à Shopify. Jira et Confluence sont des marques d'Atlassian.
-Shopify est une marque de Shopify Inc.
+Origami Labs is not affiliated with Atlassian or Shopify. Jira and Confluence are trademarks of
+Atlassian. Shopify is a trademark of Shopify Inc.
