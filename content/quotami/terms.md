@@ -1,6 +1,6 @@
 # Terms of Use — Quotami
 
-_Last updated: 24 December 2026_
+_Last updated: 30 December 2026_
 
 ## 1. Purpose
 
@@ -29,7 +29,7 @@ not use the App to send misleading or unsolicited messages.
 
 ## 5. Price and cancellation
 
-The subscription costs US$9.99 per month, after a 14-day free trial. Shopify bills the subscription and
+The subscription costs US$9.99 per month, after a 30-day free trial. Shopify bills the subscription and
 shows the price before approval. The merchant can cancel at any time by uninstalling the App. Refunds
 follow Shopify's rules, without limiting rights granted by law. We announce any price change at least 30
 days in advance.

@@ -1,6 +1,6 @@
 # Conditions d'utilisation — Quotami
 
-_Dernière mise à jour : 24 décembre 2026_
+_Dernière mise à jour : 30 décembre 2026_
 
 ## 1. Objet
 
@@ -31,7 +31,7 @@ pas l'Application pour envoyer des messages trompeurs ou non sollicités.
 
 ## 5. Prix et résiliation
 
-L'abonnement coûte 9,99 $ US par mois, après un essai gratuit de 14 jours. Shopify facture l'abonnement
+L'abonnement coûte 9,99 $ US par mois, après un essai gratuit de 30 jours. Shopify facture l'abonnement
 et affiche le prix avant validation. Le marchand peut résilier à tout moment en désinstallant
 l'Application. Les remboursements suivent les règles de Shopify, sans limiter les droits prévus par la
 loi. Tout changement de prix est annoncé au moins 30 jours à l'avance.
