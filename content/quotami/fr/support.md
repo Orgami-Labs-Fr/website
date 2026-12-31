@@ -42,6 +42,12 @@ relance, pour éviter un doublon.
 Shopify n'a pas accepté l'e-mail, le plus souvent parce que la commande provisoire n'a pas
 d'adresse e-mail.
 
+**L'e-mail affiche un autre nom, ou un texte dans une autre langue.**
+Les relances utilisent l'e-mail de facture des commandes provisoires de Shopify, au nom de votre
+boutique. L'application n'écrit que l'objet et le message. Le nom se change dans
+**Paramètres > Général** et le reste de l'e-mail dans **Paramètres > Notifications**, dans votre
+admin Shopify.
+
 **Comment arrêter les relances d'un seul devis ?**
 Cliquez sur **Exclure** à côté du devis, dans le tableau de bord. **Mettre en pause** les arrête
 toutes.
