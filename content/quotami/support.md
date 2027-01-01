@@ -41,6 +41,11 @@ again, to avoid a duplicate.
 **What does "Refused by Shopify" mean?**
 Shopify did not accept the e-mail, usually because the draft order has no e-mail address.
 
+**The e-mail shows another name, or some text in another language.**
+Reminders use Shopify's draft order invoice e-mail, with your store's name. The app only writes
+the subject and the message. Change the name in **Settings > General** and the rest of the
+e-mail in **Settings > Notifications**, in your Shopify admin.
+
 **How do I stop reminders for one quote?**
 Click **Exclude** next to it on the dashboard. **Pause reminders** stops all of them.
 
